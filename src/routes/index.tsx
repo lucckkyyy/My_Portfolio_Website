@@ -127,17 +127,16 @@ function Index() {
               <Tags items={skills} />
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-4 -z-10 rounded-3xl grain" />
-            <img
-              src="/aryan.jpg"
-              alt="Aryan Rajguru"
-              width={900}
-              height={1002}
-              fetchPriority="high"
-              className="aspect-[9/10] w-full rounded-2xl border border-border object-cover shadow-glow"
-            />
-          </div>
+         <div className="relative mx-auto w-full max-w-[400px]">
+         <img
+             src="/aryan.jpg"
+             alt="Aryan Rajguru"
+             width={900}
+             height={1002}
+             fetchPriority="high"
+             className="h-auto w-full rounded-[8px] border-2 border-[#D2B48C] object-cover shadow-[0_4px_20px_rgba(210,180,140,0.2)] transition-transform duration-300 hover:scale-[1.02]"
+             />
+        </div>
         </section>
 
         <Reveal id="education" className="py-16">
