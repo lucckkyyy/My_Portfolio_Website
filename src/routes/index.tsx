@@ -120,11 +120,6 @@ function Index() {
               <Tags items={skills} />
               </div>
             </div>
-
-            </div>
-            <div className="mt-10">
-              <Tags items={skills} />
-            </div>
           </div>
          <div className="relative mx-auto w-full max-w-[400px]">
          <img
@@ -159,7 +154,7 @@ function Index() {
         </Reveal>
 
         <Reveal id="experience" className="py-16">
-          <SectionTitle index="02" title="Experience" />
+          <SectionTitle index="02" title="Work Experience" />
           <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-8">
             {experience.map((job) => (
               <li key={job.title + job.date} className="relative">
