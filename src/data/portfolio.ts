@@ -1,5 +1,5 @@
-export const heroCommand = '> git commit -m "hello"';
-export const heroGreeting = "Welcome to my portfolio!";
+export const heroCommand = '> git commit -m "hello!"';
+export const heroGreeting = "Welcome to my Portfolio!";
 
 export const skills = ["Python", "JavaScript", "Dart", "Bash", "Docker", "Kubernetes", "AWS", "GCP", "Active Directory", "Intune", "Imprivata", "Power BI"];
 
