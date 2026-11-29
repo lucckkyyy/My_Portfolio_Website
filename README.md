@@ -1,51 +1,30 @@
-# 💻 Portfolio Website Development
+# Portfolio Refresh
 
-## 🛠️ Building My Digital Space
+can you help me upgrade my current portfolio website? Its on my github, it has html, css and javascript for now.
 
-I spent 1-2 months creating and refining this portfolio website as a hands-on learning project to level up my web development skills. This was my playground for experimenting with design, animations, and creating a professional online presence.
+This project was built with [Lovable](https://lovable.dev).
 
-## 🎯 Development Journey
+## Build with Lovable
 
-### **Timeline & Approach**
-- **Duration**: 6-8 weeks of continuous improvement
-- **Process**: Learning through building and iterating
-- **Focus**: Developing responsive design skills and interactive elements
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5e447351-4d16-4733-b438-fe7a6fa63990).
 
-## 🎨 Skills I Developed Through This Project
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-### **CSS Mastery**
-- **Layout Systems**: Deep dive into Grid and Flexbox
-- **Animations & Transitions**: Smooth hover effects and page transitions
-- **Responsive Design**: Making it look great on all devices
-- **Color Systems**: Creating consistent themes with CSS variables
-- **Modern Styling**: Card designs, gradients, and professional spacing
+## Development
 
-### **HTML Structure**
-- **Semantic Markup**: Learning proper document structure
-- **Accessibility**: Making the site usable for everyone
-- **Form Handling**: Contact form integration and validation
-- **Navigation Patterns**: Smooth scrolling and user-friendly menus
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
-## ⚡ Technical Focus Areas
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
+```
 
-### **What I Worked On**
-- **Mobile-First Approach**: Ensuring perfect mobile experience
-- **Cross-Browser Testing**: Making it work everywhere
-- **Performance Optimization**: Fast loading and smooth interactions
-- **User Experience**: Intuitive navigation and clear information hierarchy
-- **Design Consistency**: Maintaining visual harmony throughout
+## Hosting on GitHub Pages
 
-### **Skills I Leveled Up**
-- Responsive breakpoints and media queries
-- CSS transitions and transform properties
-- JavaScript for interactive elements
-- Form integration and handling
-- Project organization and file structure
-
-## 🚀 The Learning Outcome
-
-This portfolio represents **months of dedicated practice** where I moved from basic web knowledge to confidently implementing complex layouts and smooth user interactions. Every section was an opportunity to learn something new and apply it immediately.
-
----
-
-*Author: Aryan Rajguru*
+This repo deploys to GitHub Pages (custom domain in `public/CNAME`) through `.github/workflows/deploy.yml`.
+`vite.config.ts` builds in TanStack Start SPA mode (`nitro: false`, `spa.enabled`) so the output is static.
+In the repo settings, set **Pages → Source** to **GitHub Actions**.
