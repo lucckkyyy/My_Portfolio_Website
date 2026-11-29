@@ -46,9 +46,9 @@ export const experience: Job[] = [
     title: "Mathematics Instructor",
     date: "May 2025 - Jul 2025",
     points: [
-      "Taught **10+** students arithmetic, algebra, geometry, and statistics through one-on-one and small-group sessions on Zoom and Google Classroom.",
-      "Built personalized lesson plans and tracked progress with regular assessments.",
-      "Adapted my teaching to close individual learning gaps, consistently improving grades and academic confidence.",
+        "Taught **10+** students arithmetic, algebra, geometry, and statistics over a **3-month** term, running one-on-one and small-group sessions on Zoom and Google Classroom.",
+        "Built a personalized lesson plan for each of the **10+** students and tracked progress with regular assessments to pinpoint and close individual learning gaps.",
+        "Raised student grades and academic confidence by adapting my teaching to each learner's gaps, turning struggling topics into strengths.",
     ],
   },
 ];
