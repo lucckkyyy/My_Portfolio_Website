@@ -7,7 +7,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { experience, projects } from "@/data/portfolio";
+import { contact, experience, projects } from "@/data/portfolio";
 
 export function PortfolioMenu({ kind, active = false }: { kind: "projects" | "experience"; active?: boolean }) {
   const items = kind === "projects" ? projects : experience;
@@ -24,7 +24,7 @@ export function PortfolioMenu({ kind, active = false }: { kind: "projects" | "ex
               <li>
                 <NavigationMenuLink asChild>
                   <Link to="/" hash={kind} className="block rounded-sm px-3 py-2.5 text-sm text-primary transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
-                    <span className="link-underline">All {label.toLowerCase()} →</span>
+                    <span className="link-underline">{kind === "projects" ? "Featured projects" : "All experience"} →</span>
                   </Link>
                 </NavigationMenuLink>
               </li>
@@ -37,6 +37,15 @@ export function PortfolioMenu({ kind, active = false }: { kind: "projects" | "ex
                   </NavigationMenuLink>
                 </li>
               ))}
+              {kind === "projects" && (
+                <li className="mt-1 border-t border-border pt-1">
+                  <NavigationMenuLink asChild>
+                    <a href={contact.github} target="_blank" rel="noreferrer" className="block rounded-sm px-3 py-2.5 text-sm text-primary transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
+                      <span className="link-underline">View more projects on GitHub ↗</span>
+                    </a>
+                  </NavigationMenuLink>
+                </li>
+              )}
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
