@@ -34,14 +34,20 @@ const NAV = [
   ["contact", "Contact"],
 ] as const;
 
+// Remembered for the whole page load so coming back from a detail page doesn't retype the line.
+let heroTyped = false;
+
 function Typed({ text }: { text: string }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(heroTyped ? text.length : 0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setN(text.length);
       return;
     }
-    if (n >= text.length) return;
+    if (n >= text.length) {
+      heroTyped = true;
+      return;
+    }
     const t = setTimeout(() => setN(n + 1), 110);
     return () => clearTimeout(t);
   }, [n, text]);

@@ -1,7 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
 import { Rich } from "@/components/portfolio/Reveal";
-import { experience, findJob } from "@/data/portfolio";
+import { findJob } from "@/data/portfolio";
 
 export const Route = createFileRoute("/experience/$slug")({
   loader: ({ params }) => {
@@ -32,8 +32,6 @@ export const Route = createFileRoute("/experience/$slug")({
 
 function JobPage() {
   const { job } = Route.useLoaderData();
-  const i = experience.findIndex((x) => x.slug === job.slug);
-  const next = experience[(i + 1) % experience.length]!;
   return (
     <DetailShell>
       <span className="text-sm text-cream">{job.date}</span>
@@ -52,10 +50,6 @@ function JobPage() {
           ))}
         </ul>
       </section>
-      <Link to="/experience/$slug" params={{ slug: next.slug }} className="group mt-16 block rounded-xl border border-border p-6 transition-colors hover:border-primary">
-        <span className="text-sm text-muted-foreground">Next role</span>
-        <span className="link-underline mt-1 block font-display text-xl font-semibold text-primary">{next.title} →</span>
-      </Link>
     </DetailShell>
   );
 }
