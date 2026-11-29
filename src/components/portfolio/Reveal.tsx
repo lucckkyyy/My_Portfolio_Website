@@ -1,15 +1,20 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
+// Sections already revealed during this page load. Coming back from a detail page shows them straight away.
+const seenReveals = new Set<string>();
+
 export function Reveal({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   const ref = useRef<HTMLElement>(null);
+  const instant = useRef(!!id && seenReveals.has(id)).current;
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || instant) return;
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
             e.target.classList.add("is-visible");
+            if (id) seenReveals.add(id);
             obs.unobserve(e.target);
           }
         }
@@ -19,9 +24,9 @@ export function Reveal({ children, className = "", id }: { children: ReactNode; 
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [id, instant]);
   return (
-    <section ref={ref} id={id} className={`reveal ${className}`}>
+    <section ref={ref} id={id} className={`reveal ${instant ? "is-visible reveal-instant" : ""} ${className}`}>
       {children}
     </section>
   );

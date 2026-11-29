@@ -5,3 +5,4 @@
 - [ ] Confirm GitHub sync and update the existing custom domain (requires the user's Project settings connections)
 - [x] Update the greeting and add screenshot-style Projects and Experience hover menus
 - [x] Verify desktop hover, phone taps, and detail-page navigation; request publication
+- [ ] Add a hero image to every experience and project detail page, with the text below it revealed on scroll (waiting on images from the owner)
