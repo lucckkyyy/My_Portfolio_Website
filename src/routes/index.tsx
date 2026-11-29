@@ -265,7 +265,7 @@ function Index() {
       </main>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Aryan Rajguru
+        © Aryan Rajguru {new Date().getFullYear()}. All rights reserved.
       </footer>
     </div>
   );
