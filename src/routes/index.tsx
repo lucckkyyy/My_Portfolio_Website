@@ -113,13 +113,14 @@ function Index() {
               <Typed text={heroCommand} />
             </p>
             <p className="mt-6 max-w-xl text-muted-foreground">
-              I'm a Senior studying Computer Science &amp; Engineering at the University of Toledo, with a passion for
-              building intelligent, scalable software using machine learning and AI.
+              I'm a Computer Science &amp; Engineering senior at the University of Toledo who builds intelligent,
+              scalable software, with hands-on depth in machine learning, AI agents, and cloud-native systems.
             </p>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              I also work as an IT Systems and Infrastructure Analyst at UTMC, my university's hospital, securing and
-              supporting critical systems in a 24/7, zero-downtime environment. Beyond that, I build AI agents,
-              cloud-native apps, segmented networks, and even PLC-controlled pump stations.
+              As an IT Systems and Infrastructure Analyst at UTMC, I secure and support <strong className="font-semibold text-foreground">500+</strong> clinical
+              endpoints in a 24/7, zero-downtime hospital environment, specializing in identity and access management,
+              endpoint hardening, and HIPAA/NIST-aligned compliance. Outside of work, I bring the same rigor to
+              segmented network design, cloud automation, and PLC-controlled industrial systems.
             </p>
           </div>
          <div className="relative mx-auto w-full max-w-[400px]">
@@ -200,13 +201,8 @@ function Index() {
               </div>
               <p className="mt-1 text-muted-foreground">{education.degree}</p>
               <p className="mt-6 text-xs font-medium uppercase tracking-widest text-primary">Relevant coursework</p>
-              <div className="mt-4 space-y-5">
-                {education.courseGroups.map((g) => (
-                  <div key={g.title}>
-                    <h4 className="mb-2 text-sm font-medium text-cream">{g.title}</h4>
-                    <Tags items={g.items} />
-                  </div>
-                ))}
+              <div className="mt-4">
+                <Tags items={education.courses} />
               </div>
             </Card>
             <Card>
