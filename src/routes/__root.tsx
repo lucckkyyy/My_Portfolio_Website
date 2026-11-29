@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aryan Rajguru" },
+      { title: "Aryan Rajguru - Portfolio" },
       { name: "description", content: "Portfolio of Aryan Rajguru, Computer Science & Engineering student and IT Systems Analyst." },
       { name: "author", content: "Aryan Rajguru" },
-      { property: "og:title", content: "Aryan Rajguru" },
+      { property: "og:title", content: "Aryan Rajguru - Portfolio" },
       { property: "og:description", content: "Portfolio of Aryan Rajguru, Computer Science & Engineering student and IT Systems Analyst." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

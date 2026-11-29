@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/portfolio/ContactForm";
 import { PortfolioMenu } from "@/components/portfolio/PortfolioMenu";
 import { awards, certifications, contact, education, experience, heroCommand, heroGreeting, projects, skillGroups } from "@/data/portfolio";
 
-const TITLE = "Aryan Rajguru - Computer Science & Engineering, IT & AI";
+const TITLE = "Aryan Rajguru - Portfolio";
 const DESC =
   "Portfolio of Aryan Rajguru: CS&E student at the University of Toledo and IT Systems Analyst building AI agents, cloud apps and secure networks.";
 
