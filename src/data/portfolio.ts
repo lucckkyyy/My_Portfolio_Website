@@ -14,10 +14,15 @@ export const education = {
   school: "The University of Toledo",
   degree: "B.S. in Computer Science & Engineering",
   date: "Anticipated Grad: May 2027",
-  courseGroups: [
-    { title: "Software & Programming", items: ["Object Oriented Programming", "Software Engineering & Human Interface", "Database Driven Websites"] },
-    { title: "Systems & Networks", items: ["Client-Server Computing", "Computer Networks & Data Communication", "Digital Logic Design"] },
-    { title: "Business & Communication", items: ["Financial Analysis", "Scientific & Technical Report Writing"] },
+  courses: [
+    "Object Oriented Programming",
+    "Software Engineering & Human Interface",
+    "Database Driven Websites",
+    "Client-Server Computing",
+    "Computer Networks & Data Communication",
+    "Digital Logic Design",
+    "Financial Analysis",
+    "Scientific & Technical Report Writing",
   ],
   highlights: [
     "Built a strong foundation in software engineering and IT through hands-on work with industry-standard tools.",
