@@ -114,13 +114,12 @@ function Index() {
               supporting critical systems in a 24/7, zero-downtime environment. Beyond that, I build AI agents,
               cloud-native apps, segmented networks, and even PLC-controlled pump stations.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/resume"
-                className="btn-fill rounded-full px-6 py-2.5 text-sm font-medium"
-              >
-                View Resume
-              </Link>
+            <div className="mt-10">
+              <p className="font-display text-sm font-medium text-primary">Tools &amp; Technologies I regularly work with</p>
+              <div className="mt-4">
+              <Tags items={skills} />
+              </div>
+            </div>
 
             </div>
             <div className="mt-10">
