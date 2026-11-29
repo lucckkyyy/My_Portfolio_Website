@@ -1,7 +1,12 @@
 export const heroCommand = '> git commit -m "hello!"';
 export const heroGreeting = "Welcome to my Portfolio!";
 
-export const skills = ["Python", "JavaScript", "Dart", "Bash", "Docker", "Kubernetes", "AWS", "GCP", "Active Directory", "Intune", "Imprivata", "Power BI"];
+export const skillGroups = [
+  { title: "Languages", items: ["Python", "JavaScript", "Dart", "Bash"] },
+  { title: "Cloud & DevOps", items: ["Docker", "Kubernetes", "AWS", "GCP"] },
+  { title: "Identity & Endpoint", items: ["Active Directory", "Microsoft Entra ID", "Intune", "Imprivata"] },
+  { title: "Data & Analytics", items: ["Power BI"] },
+];
 
 export const education = {
   school: "The University of Toledo",
