@@ -2,12 +2,12 @@ export const heroCommand = '> git commit -m "hello!"';
 export const heroGreeting = "Welcome to my Portfolio!";
 
 export const skillGroups = [
-  { title: "Languages", items: ["Python", "Java", "JavaScript", "C++", "SQL", "HTML & CSS"] },
-  { title: "Web & App Development", items: ["Flutter", "Dart", "Django", "Angular", "Firebase", "MongoDB"] },
-  { title: "Cloud & DevOps", items: ["AWS", "GCP", "Docker", "Kubernetes", "Git", "Bash"] },
-  { title: "Identity & Endpoint", items: ["Active Directory", "Microsoft Entra ID", "Intune", "Imprivata", "BitLocker", "VMware"] },
-  { title: "Data & AI", items: ["Scikit-learn", "TensorFlow", "OpenCV", "Pandas", "NumPy", "Power BI"] },
-  { title: "Networking & Automation", items: ["Cisco Packet Tracer", "VLANs & ACLs", "Rockwell RSLogix", "Siemens TIA Portal", "Ladder Logic", "Syslog"] },
+  { title: "Languages", items: ["Python", "SQL (MySQL)", "JavaScript", "Bash", "HTML5 & CSS3", "Dart"] },
+  { title: "Cloud & DevOps", items: ["AWS", "Terraform", "Docker", "Kubernetes", "GCP", "Git"] },
+  { title: "Identity & Endpoint", items: ["Active Directory", "Microsoft Entra ID", "Intune", "Imprivata", "Microsoft 365", "VMware"] },
+  { title: "Networking & Security", items: ["Cisco Packet Tracer", "Wireshark", "Scapy", "tcpdump", "VLANs & ACLs", "Syslog"] },
+  { title: "Industrial Automation", items: ["Rockwell RSLogix", "Siemens TIA Portal", "S7-PLCSIM", "Ladder Logic", "Batch Process Control", "Lead/Lag Control"] },
+  { title: "Data, AI & Operations", items: ["Power BI", "Excel", "LangChain", "RAG", "Root-Cause Analysis", "Change Control"] },
 ];
 
 export const education = {
