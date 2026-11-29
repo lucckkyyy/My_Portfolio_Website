@@ -119,7 +119,7 @@ function Index() {
                 to="/resume"
                 className="btn-fill rounded-full px-6 py-2.5 text-sm font-medium"
               >
-                View resume
+                View Resume
               </Link>
 
             </div>
