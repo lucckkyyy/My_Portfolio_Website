@@ -97,7 +97,7 @@ function Index() {
 
       <main id="top" className="mx-auto max-w-6xl px-6">
         {/* Hero / About */}
-        <section id="about" className="grid items-center gap-12 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+        <section id="about" className="grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 md:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
             <p className="font-display text-sm text-primary">{heroGreeting}</p>
             <h1 className="mt-4 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
@@ -193,8 +193,14 @@ function Index() {
                 <span className="text-sm text-cream">{education.date}</span>
               </div>
               <p className="mt-1 text-muted-foreground">{education.degree}</p>
-              <div className="mt-5">
-                <Tags items={education.courses} />
+              <p className="mt-6 text-xs font-medium uppercase tracking-widest text-primary">Relevant coursework</p>
+              <div className="mt-4 space-y-5">
+                {education.courseGroups.map((g) => (
+                  <div key={g.title}>
+                    <h4 className="mb-2 text-sm font-medium text-cream">{g.title}</h4>
+                    <Tags items={g.items} />
+                  </div>
+                ))}
               </div>
             </Card>
             <Card>

@@ -2,17 +2,23 @@ export const heroCommand = '> git commit -m "hello!"';
 export const heroGreeting = "Welcome to my Portfolio!";
 
 export const skillGroups = [
-  { title: "Languages", items: ["Python", "JavaScript", "Dart", "Bash"] },
-  { title: "Cloud & DevOps", items: ["Docker", "Kubernetes", "AWS", "GCP"] },
-  { title: "Identity & Endpoint", items: ["Active Directory", "Microsoft Entra ID", "Intune", "Imprivata"] },
-  { title: "Data & Analytics", items: ["Power BI"] },
+  { title: "Languages", items: ["Python", "Java", "JavaScript", "C++", "SQL", "HTML & CSS"] },
+  { title: "Web & App Development", items: ["Flutter", "Dart", "Django", "Angular", "Firebase", "MongoDB"] },
+  { title: "Cloud & DevOps", items: ["AWS", "GCP", "Docker", "Kubernetes", "Git", "Bash"] },
+  { title: "Identity & Endpoint", items: ["Active Directory", "Microsoft Entra ID", "Intune", "Imprivata", "BitLocker", "VMware"] },
+  { title: "Data & AI", items: ["Scikit-learn", "TensorFlow", "OpenCV", "Pandas", "NumPy", "Power BI"] },
+  { title: "Networking & Automation", items: ["Cisco Packet Tracer", "VLANs & ACLs", "Rockwell RSLogix", "Siemens TIA Portal", "Ladder Logic", "Syslog"] },
 ];
 
 export const education = {
   school: "The University of Toledo",
   degree: "B.S. in Computer Science & Engineering",
   date: "Anticipated Grad: May 2027",
-  courses: ["Object Oriented Programming", "Client-Server Computing", "Software Engineering & Human Interface", "Database Driven Websites", "Computer Networks & Data Communication", "Financial Analysis"],
+  courseGroups: [
+    { title: "Software & Programming", items: ["Object Oriented Programming", "Software Engineering & Human Interface", "Database Driven Websites"] },
+    { title: "Systems & Networks", items: ["Client-Server Computing", "Computer Networks & Data Communication", "Digital Logic Design"] },
+    { title: "Business & Communication", items: ["Financial Analysis", "Scientific & Technical Report Writing"] },
+  ],
   highlights: [
     "Built a strong foundation in software engineering and IT through hands-on work with industry-standard tools.",
     "Went deep on Software Design, Web Server Administration, Operating Systems, and Client-Server Computing.",

@@ -14,7 +14,8 @@ export function Reveal({ children, className = "", id }: { children: ReactNode; 
           }
         }
       },
-      { threshold: 0.08 },
+      // Wait until the section is well inside the screen, so it appears as you scroll, not on load.
+      { threshold: 0.1, rootMargin: "0px 0px -15% 0px" },
     );
     obs.observe(el);
     return () => obs.disconnect();
