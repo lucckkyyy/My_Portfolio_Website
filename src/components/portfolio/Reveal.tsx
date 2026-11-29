@@ -1,0 +1,66 @@
+import { useEffect, useRef, type ReactNode } from "react";
+
+export function Reveal({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            obs.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.08 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <section ref={ref} id={id} className={`reveal ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="font-semibold text-primary">
+            {p}
+          </span>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+export function SectionTitle({ index, title }: { index: string; title: string }) {
+  return (
+    <div className="mb-10 flex items-center gap-4">
+      <span className="font-display text-sm text-primary">{index}</span>
+      <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <span className="h-px flex-1 bg-border" />
+    </div>
+  );
+}
+
+export function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((t) => (
+        <li key={t} className="rounded-full border border-border bg-accent px-3 py-1 text-xs text-accent-foreground">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}

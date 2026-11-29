@@ -1,0 +1,117 @@
+export const heroCommand = '> git commit -m "hello"';
+export const heroGreeting = "Welcome to my portfolio!";
+
+export const skills = ["Python", "JavaScript", "Dart", "Bash", "Docker", "Kubernetes", "AWS", "GCP", "Active Directory", "Intune", "Imprivata", "Power BI"];
+
+export const education = {
+  school: "The University of Toledo",
+  degree: "B.S. in Computer Science & Engineering",
+  date: "Anticipated Grad: May 2027",
+  courses: ["Object Oriented Programming", "Client-Server Computing", "Software Engineering & Human Interface", "Database Driven Websites", "Computer Networks & Data Communication", "Financial Analysis"],
+  highlights: [
+    "Built a strong foundation in software engineering and IT through hands-on work with industry-standard tools.",
+    "Went deep on Software Design, Web Server Administration, Operating Systems, and Client-Server Computing.",
+    "Grew my leadership and teamwork through the AIML and ACM clubs on campus.",
+  ],
+};
+
+export type Job = { slug: string; title: string; org?: string; orgUrl?: string; date: string; points: string[] };
+export const experience: Job[] = [
+  {
+    slug: "utmc-analyst-2",
+    title: "IT Systems and Infrastructure Analyst - Level 2",
+    org: "University of Toledo Medical Campus",
+    orgUrl: "https://health.utoledo.edu/",
+    date: "Aug 2025 - Present",
+    points: [
+      "Engineered Imprivata RBAC/SSO workflows across **500+** shared clinical workstations, mirroring operator-console and HMI security from OT settings.",
+      "Hardened and patched **500+** endpoints under strict change control, with Tier-2/3 break-fix support and root-cause analysis across Epic EHR, Microsoft 365, and the network.",
+      "Enforced HIPAA/NIST-aligned compliance through vulnerability audits, privilege reviews, and NIST SP 800-88 asset decommissioning.",
+    ],
+  },
+  {
+    slug: "utmc-analyst-1",
+    title: "IT Systems and Infrastructure Analyst - Level 1",
+    org: "University of Toledo Medical Campus",
+    orgUrl: "https://health.utoledo.edu/",
+    date: "Dec 2024 - Aug 2025",
+    points: [
+      "Diagnosed and resolved **15+** software, hardware, and network incidents a week, configuring and imaging machines and managing access with Intune and Active Directory.",
+      "Cut login-related escalations by **80%** by troubleshooting Imprivata single sign-on on shared clinical workstations.",
+      "Built Power BI dashboards of ticket volume and resolution trends that gave Tier-2 and leadership visibility into recurring issues, while supporting Epic EHR, VMware, BitLocker, and Cisco Finesse.",
+    ],
+  },
+  {
+    slug: "math-instructor",
+    title: "Mathematics Instructor",
+    date: "May 2025 - Jul 2025",
+    points: [
+      "Taught **10+** students arithmetic, algebra, geometry, and statistics through one-on-one and small-group sessions on Zoom and Google Classroom.",
+      "Built personalized lesson plans and tracked progress with regular assessments.",
+      "Adapted my teaching to close individual learning gaps, consistently improving grades and academic confidence.",
+    ],
+  },
+];
+
+export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[] };
+export const projects: Project[] = [
+  {
+    category: "Networking & Security",
+    slug: "healthnet",
+    title: "HealthNet - Segmented Clinical Network",
+    url: "https://github.com/lucckkyyy/careguard-network",
+    hook: "A hospital-style network where every zone only talks to who it should.",
+    points: [
+      "Segmented **6 VLANs** behind least-privilege ACLs, passing **20/20** allow/deny tests.",
+      "Hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to **8** NIST 800-53 controls.",
+      "Diagnosed **4** injected faults (trunk, DHCP, ACL order, gateway), with a root-cause analysis for each.",
+    ],
+    tags: ["Cisco Packet Tracer", "VLANs", "ACLs", "AAA", "Syslog"],
+  },
+  {
+    category: "AI & Cloud",
+    slug: "amazon-recommender",
+    title: "Amazon Product Recommender Chatbot",
+    url: "https://github.com/lucckkyyy/Amazon_Product_Recommender_Chatbot",
+    hook: "Ask for a product in plain English and get answers from 500K+ listings.",
+    points: [
+      "Built a context-aware RAG chatbot with LangChain, Groq LLM, and HuggingFace embeddings, reaching **90%** retrieval accuracy.",
+      "Stored vectors in Astra DB and shipped the whole pipeline containerized on Kubernetes (GCP).",
+      "Monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
+    ],
+    tags: ["Python", "LangChain", "RAG", "Astra DB", "Docker", "Kubernetes", "Prometheus", "Grafana"],
+  },
+  {
+    category: "Industrial Automation",
+    slug: "plc-pump-controller",
+    title: "PLC Pump Controller - Three-Pump Batching Station",
+    url: "https://github.com/lucckkyyy/plc-pump-controller",
+    hook: "A pump station that keeps running when a pump fails.",
+    points: [
+      "Automated a three-pump tank batching process in Rockwell RSLogix, passing **5/5** test scenarios.",
+      "Built fail detection, lead/lag rotation, and latched alarms for automatic standby switchover in **100%** of failure tests.",
+      "Ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, with **3/3** core functions behaving identically.",
+    ],
+    tags: ["Rockwell RSLogix", "Siemens TIA Portal", "S7-PLCSIM", "Ladder Logic"],
+  },
+];
+
+export const certifications = [
+  { name: "AWS Solutions Architecture", href: "/docs/aws-solutions-architecture.pdf" },
+  { name: "Prompt Engineering for ChatGPT", href: "/docs/prompt-engineering-chatgpt.pdf" },
+  { name: "Introduction to Generative AI", href: "/docs/intro-generative-ai.pdf" },
+  { name: "Introduction to Front-End Development", href: "/docs/intro-front-end-development.pdf" },
+];
+export const awards = ["Dean's List", "Rocket Award Scholarship"];
+
+export const contact = {
+  email: "aryanrajguru.2016@gmail.com",
+  phone: "(937) 243-5219",
+  phoneHref: "tel:9372435219",
+  linkedin: "https://linkedin.com/in/aryanrajguru",
+  github: "https://github.com/lucckkyyy",
+  formspree: "https://formspree.io/f/mkgbebko",
+};
+
+export const findProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const findJob = (slug: string) => experience.find((j) => j.slug === slug);
