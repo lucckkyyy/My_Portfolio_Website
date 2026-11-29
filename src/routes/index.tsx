@@ -4,7 +4,7 @@ import { Reveal, Rich, SectionTitle, Tags } from "@/components/portfolio/Reveal"
 import { IntroOverlay } from "@/components/portfolio/IntroOverlay";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { PortfolioMenu } from "@/components/portfolio/PortfolioMenu";
-import { awards, certifications, contact, education, experience, heroCommand, heroGreeting, projects, skills } from "@/data/portfolio";
+import { awards, certifications, contact, education, experience, heroCommand, heroGreeting, projects, skillGroups } from "@/data/portfolio";
 
 const TITLE = "Aryan Rajguru - Computer Science & Engineering, IT & AI";
 const DESC =
@@ -28,6 +28,7 @@ const NAV = [
   ["about", "About"],
   ["education", "Education"],
   ["experience", "Experience"],
+  ["skills", "Skills"],
   ["projects", "Projects"],
   ["achievements", "Achievements"],
   ["contact", "Contact"],
@@ -114,12 +115,6 @@ function Index() {
               supporting critical systems in a 24/7, zero-downtime environment. Beyond that, I build AI agents,
               cloud-native apps, segmented networks, and even PLC-controlled pump stations.
             </p>
-            <div className="mt-10">
-              <p className="font-display text-sm font-medium text-primary">Tools &amp; Technologies I regularly work with</p>
-              <div className="mt-4">
-              <Tags items={skills} />
-              </div>
-            </div>
           </div>
          <div className="relative mx-auto w-full max-w-[400px]">
          <img
@@ -181,8 +176,22 @@ function Index() {
           </ol>
         </Reveal>
 
+        <Reveal id="skills" className="py-16">
+          <SectionTitle index="03" title="Tools & Technologies" />
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillGroups.map((g) => (
+              <Card key={g.title}>
+                <h3 className="font-display text-xl font-semibold">{g.title}</h3>
+                <div className="mt-4">
+                  <Tags items={g.items} />
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Reveal>
+
         <Reveal id="projects" className="py-16">
-          <SectionTitle index="03" title="Featured projects" />
+          <SectionTitle index="04" title="Featured projects" />
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((p) => (
               <Link
@@ -210,7 +219,7 @@ function Index() {
         </Reveal>
 
         <Reveal id="achievements" className="py-16">
-          <SectionTitle index="04" title="Achievements" />
+          <SectionTitle index="05" title="Achievements" />
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <h3 className="font-display text-xl font-semibold">Certifications</h3>
@@ -241,7 +250,7 @@ function Index() {
         </Reveal>
 
         <Reveal id="contact" className="py-16 pb-24">
-          <SectionTitle index="05" title="Get in touch" />
+          <SectionTitle index="06" title="Get in touch" />
           <div className="grid gap-12 md:grid-cols-2">
             <ContactForm />
             <div>
