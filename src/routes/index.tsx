@@ -187,7 +187,7 @@ function Index() {
         </Reveal>
 
         <Reveal id="projects" className="py-16">
-          <SectionTitle index="03" title="Favourite projects" />
+          <SectionTitle index="03" title="Featured projects" />
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((p) => (
               <Link
