@@ -30,7 +30,7 @@ const NAV = [
   ["projects", "Projects"],
   ["education", "Education"],
   ["achievements", "Achievements"],
-  ["skills", "Skills"],
+  ["skills", "Expertise"],
   ["contact", "Contact"],
 ] as const;
 
