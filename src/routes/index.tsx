@@ -26,11 +26,11 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   ["about", "About"],
-  ["education", "Education"],
   ["experience", "Experience"],
-  ["skills", "Skills"],
   ["projects", "Projects"],
+  ["education", "Education"],
   ["achievements", "Achievements"],
+  ["skills", "Skills"],
   ["contact", "Contact"],
 ] as const;
 
@@ -128,28 +128,8 @@ function Index() {
         </div>
         </section>
 
-        <Reveal id="education" className="py-16">
-          <SectionTitle index="01" title="Education" />
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-xl font-semibold">{education.school}</h3>
-                <span className="text-sm text-cream">{education.date}</span>
-              </div>
-              <p className="mt-1 text-muted-foreground">{education.degree}</p>
-              <div className="mt-5">
-                <Tags items={education.courses} />
-              </div>
-            </Card>
-            <Card>
-              <h3 className="font-display text-xl font-semibold">Key highlights</h3>
-              <Bullets items={education.highlights} />
-            </Card>
-          </div>
-        </Reveal>
-
         <Reveal id="experience" className="py-16">
-          <SectionTitle index="02" title="Work Experience" />
+          <SectionTitle index="01" title="Work Experience" />
           <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-8">
             {experience.map((job) => (
               <li key={job.title + job.date} className="relative">
@@ -176,22 +156,8 @@ function Index() {
           </ol>
         </Reveal>
 
-        <Reveal id="skills" className="py-16">
-          <SectionTitle index="03" title="Tools & Technologies" />
-          <div className="grid gap-6 md:grid-cols-2">
-            {skillGroups.map((g) => (
-              <Card key={g.title}>
-                <h3 className="font-display text-xl font-semibold">{g.title}</h3>
-                <div className="mt-4">
-                  <Tags items={g.items} />
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Reveal>
-
         <Reveal id="projects" className="py-16">
-          <SectionTitle index="04" title="Featured projects" />
+          <SectionTitle index="02" title="Featured projects" />
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((p) => (
               <Link
@@ -218,8 +184,28 @@ function Index() {
           </div>
         </Reveal>
 
+        <Reveal id="education" className="py-16">
+          <SectionTitle index="03" title="Education" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-display text-xl font-semibold">{education.school}</h3>
+                <span className="text-sm text-cream">{education.date}</span>
+              </div>
+              <p className="mt-1 text-muted-foreground">{education.degree}</p>
+              <div className="mt-5">
+                <Tags items={education.courses} />
+              </div>
+            </Card>
+            <Card>
+              <h3 className="font-display text-xl font-semibold">Key highlights</h3>
+              <Bullets items={education.highlights} />
+            </Card>
+          </div>
+        </Reveal>
+
         <Reveal id="achievements" className="py-16">
-          <SectionTitle index="05" title="Achievements" />
+          <SectionTitle index="04" title="Achievements" />
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <h3 className="font-display text-xl font-semibold">Certifications</h3>
@@ -246,6 +232,20 @@ function Index() {
                 ))}
               </ul>
             </Card>
+          </div>
+        </Reveal>
+
+        <Reveal id="skills" className="py-16">
+          <SectionTitle index="05" title="Tools & Technologies" />
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillGroups.map((g) => (
+              <Card key={g.title}>
+                <h3 className="font-display text-xl font-semibold">{g.title}</h3>
+                <div className="mt-4">
+                  <Tags items={g.items} />
+                </div>
+              </Card>
+            ))}
           </div>
         </Reveal>
 
