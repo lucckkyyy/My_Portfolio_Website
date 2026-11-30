@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
-import { DetailImage } from "@/components/portfolio/DetailImage";
+import { DetailImage, Story } from "@/components/portfolio/DetailImage";
 import { Reveal, Rich, Tags } from "@/components/portfolio/Reveal";
 import { findProject, projects } from "@/data/portfolio";
 
@@ -46,6 +46,7 @@ function ProjectPage() {
       </div>
 
       <Reveal className="mt-12">
+        {p.story && <div className="mb-8"><Story rows={p.story} /></div>}
         <Tags items={p.tags} />
         <section className="mt-8 rounded-xl border border-border bg-card p-8">
           <h2 className="font-display text-2xl font-semibold">What I built</h2>
