@@ -127,6 +127,12 @@ export const projects: Project[] = [
       "Monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
     ],
     tags: ["Python", "LangChain", "RAG", "Astra DB", "Docker", "Kubernetes", "Prometheus", "Grafana"],
+    image: {
+      src: "/images/amazon-recommender.webp",
+      alt: "UI concept for the Amazon Product Recommender chatbot: a plain-English search box with three matching headphone results",
+      width: 1800,
+      height: 1125,
+    },
     story: "I built this chatbot so shoppers can ask for a product in plain English and get answers from 500K+ listings. It is a context-aware RAG pipeline using LangChain, a Groq LLM, and HuggingFace embeddings, with vectors stored in Astra DB, and it reached 90% retrieval accuracy. I containerized the whole pipeline and shipped it on Kubernetes on GCP, then monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
   },
   {
@@ -144,8 +150,8 @@ export const projects: Project[] = [
     image: {
       src: "/images/plc-pump-controller.webp",
       alt: "Siemens TIA Portal ladder logic for the pump controller next to a hand-built panel of red, yellow, and green indicator lights",
-      width: 1672,
-      height: 941,
+      width: 1165,
+      height: 688,
     },
     story: "I designed this pump station to keep running when a pump fails. I automated a three-pump tank batching process in Rockwell RSLogix, passing 5/5 test scenarios, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically.",
   },
