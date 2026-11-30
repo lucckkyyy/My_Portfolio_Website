@@ -144,8 +144,8 @@ export const projects: Project[] = [
     image: {
       src: "/images/plc-pump-controller.webp",
       alt: "Siemens TIA Portal ladder logic for the pump controller next to a hand-built panel of red, yellow, and green indicator lights",
-      width: 2000,
-      height: 1126,
+      width: 1672,
+      height: 941,
     },
     story: "I designed this pump station to keep running when a pump fails. I automated a three-pump tank batching process in Rockwell RSLogix, passing 5/5 test scenarios, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically.",
   },
