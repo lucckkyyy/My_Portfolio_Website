@@ -31,9 +31,11 @@ export const education = {
   ],
 };
 
+export type StoryRow = { label: string; text: string };
+
 export type DetailImg = { src: string; alt: string; width: number; height: number; caption?: string; fit?: "cover" | "contain" };
 
-export type Job = { slug: string; title: string; org?: string; orgUrl?: string; date: string; points: string[]; image?: DetailImg };
+export type Job = { slug: string; title: string; org?: string; orgUrl?: string; date: string; points: string[]; image?: DetailImg; story?: StoryRow[] };
 export const experience: Job[] = [
   {
     slug: "utmc-analyst-2",
@@ -46,6 +48,18 @@ export const experience: Job[] = [
       "Hardened and patched **500+** endpoints under strict change control, with Tier-2/3 break-fix support and root-cause analysis across Epic EHR, Microsoft 365, and the network.",
       "Enforced HIPAA/NIST-aligned compliance through vulnerability audits, privilege reviews, and NIST SP 800-88 asset decommissioning.",
     ],
+    image: {
+      src: "/images/utmc-desk.webp",
+      alt: "Dual-monitor analyst workstation with an Imprivata badge reader and a Cisco desk phone",
+      width: 2000,
+      height: 1009,
+      caption: "My analyst workstation at the University of Toledo Medical Campus.",
+    },
+    story: [
+      { label: "Goal", text: "Keep shared clinical workstations secure and available so care teams are never locked out of the systems they depend on." },
+      { label: "What I did", text: "I took on Tier-2 and Tier-3 escalations, built Imprivata role-based access and single sign-on workflows, and patched and hardened endpoints under strict change control." },
+      { label: "Result", text: "Secure, compliant access across 500+ workstations, backed by vulnerability audits, privilege reviews, and NIST SP 800-88 asset decommissioning." },
+    ],
   },
   {
     slug: "utmc-analyst-1",
@@ -57,6 +71,18 @@ export const experience: Job[] = [
       "Diagnosed and resolved **15+** software, hardware, and network incidents a week, configuring and imaging machines and managing access with Intune and Active Directory.",
       "Cut login-related escalations by **80%** by troubleshooting Imprivata single sign-on on shared clinical workstations.",
       "Built Power BI dashboards of ticket volume and resolution trends that gave Tier-2 and leadership visibility into recurring issues, while supporting Epic EHR, VMware, BitLocker, and Cisco Finesse.",
+    ],
+    image: {
+      src: "/images/utmc-workstations.webp",
+      alt: "Row of clinical workstations lined up at a staging bench",
+      width: 2000,
+      height: 1298,
+      caption: "The workstation staging area where I configured and imaged machines.",
+    },
+    story: [
+      { label: "Goal", text: "Get clinical staff back to work fast when their computers, logins, or network connections failed." },
+      { label: "What I did", text: "I resolved 15+ software, hardware, and network incidents a week, imaged and configured machines, managed access with Intune and Active Directory, and tracked down the cause of recurring Imprivata sign-in problems." },
+      { label: "Result", text: "Login-related escalations dropped by 80%, and the Power BI ticket dashboards I built gave Tier-2 and leadership a clear view of recurring issues." },
     ],
   },
   {
@@ -75,10 +101,15 @@ export const experience: Job[] = [
       height: 819,
       caption: "Working through a problem at the whiteboard.",
     },
+    story: [
+      { label: "Goal", text: "Help students who were struggling with math build real confidence." },
+      { label: "What I did", text: "Over a three-month term I taught 10+ students arithmetic, algebra, geometry, and statistics, and wrote each of them a personalized lesson plan with regular assessments to find their gaps." },
+      { label: "Result", text: "Students' grades and confidence improved as weak topics became strengths." },
+    ],
   },
 ];
 
-export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[]; image?: DetailImg };
+export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[]; image?: DetailImg; story?: StoryRow[] };
 export const projects: Project[] = [
   {
     category: "Networking & Security",
@@ -100,6 +131,11 @@ export const projects: Project[] = [
       caption: "HealthNet topology, built and tested in Cisco Packet Tracer.",
       fit: "contain",
     },
+    story: [
+      { label: "Goal", text: "Build a hospital-style network where each zone can reach only what it needs." },
+      { label: "What I did", text: "I segmented six VLANs behind least-privilege ACLs, hardened management access with SSH-only login, role-based AAA, and port security, and diagnosed four injected faults." },
+      { label: "Result", text: "All 20 allow/deny tests passed, the controls map to 8 NIST 800-53 requirements, and each fault has a written root-cause analysis." },
+    ],
   },
   {
     category: "AI & Cloud",
@@ -113,6 +149,11 @@ export const projects: Project[] = [
       "Monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
     ],
     tags: ["Python", "LangChain", "RAG", "Astra DB", "Docker", "Kubernetes", "Prometheus", "Grafana"],
+    story: [
+      { label: "Goal", text: "Let shoppers ask for a product in plain English and get relevant answers from over 500K listings." },
+      { label: "What I did", text: "I built a context-aware RAG chatbot with LangChain, a Groq LLM, and HuggingFace embeddings, stored the vectors in Astra DB, and deployed it on Kubernetes on GCP with Prometheus and Grafana monitoring." },
+      { label: "Result", text: "The chatbot reached 90% retrieval accuracy, with live dashboards for latency, throughput, and container health." },
+    ],
   },
   {
     category: "Industrial Automation",
@@ -126,6 +167,18 @@ export const projects: Project[] = [
       "Ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, with **3/3** core functions behaving identically.",
     ],
     tags: ["Rockwell RSLogix", "Siemens TIA Portal", "S7-PLCSIM", "Ladder Logic"],
+    image: {
+      src: "/images/plc-pump-controller.webp",
+      alt: "Siemens TIA Portal ladder logic for the pump controller next to a hand-built panel of red, yellow, and green indicator lights",
+      width: 2000,
+      height: 1126,
+      caption: "Ladder logic in TIA Portal beside the hand-built indicator panel.",
+    },
+    story: [
+      { label: "Goal", text: "Design a pump station that keeps running when one pump fails." },
+      { label: "What I did", text: "I wrote the control logic in Rockwell RSLogix with fail detection, lead/lag rotation, and latched alarms, then ported it to Siemens TIA Portal and verified it in S7-PLCSIM." },
+      { label: "Result", text: "All 5 test scenarios passed, standby switchover worked in every failure test, and 3 of 3 core functions behaved identically on both platforms." },
+    ],
   },
 ];
 
