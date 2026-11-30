@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
-import { Rich } from "@/components/portfolio/Reveal";
+import { DetailImage } from "@/components/portfolio/DetailImage";
+import { Reveal, Rich } from "@/components/portfolio/Reveal";
 import { findJob } from "@/data/portfolio";
 
 export const Route = createFileRoute("/experience/$slug")({
@@ -34,22 +35,28 @@ function JobPage() {
   const { job } = Route.useLoaderData();
   return (
     <DetailShell>
-      <span className="text-sm text-cream">{job.date}</span>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{job.title}</h1>
-      {job.org && (
-        <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline mt-3 inline-block text-lg text-primary">@ {job.org}</a>
-      )}
-      <section className="mt-12 rounded-xl border border-border bg-card p-8">
-        <h2 className="font-display text-2xl font-semibold">Impact</h2>
-        <ul className="mt-5 space-y-4 text-muted-foreground">
-          {job.points.map((t) => (
-            <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-              <span className="text-primary">▹</span>
-              <span><Rich text={t} /></span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* First screen: title and image. The details fade in as you scroll down. */}
+      <div className={job.image ? "flex min-h-[calc(100svh-9rem)] flex-col" : ""}>
+        <span className="text-sm text-cream">{job.date}</span>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{job.title}</h1>
+        {job.org && (
+          <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline mt-3 inline-block text-lg text-primary">@ {job.org}</a>
+        )}
+        {job.image && <DetailImage image={job.image} />}
+      </div>
+      <Reveal className="mt-12">
+        <section className="rounded-xl border border-border bg-card p-8">
+          <h2 className="font-display text-2xl font-semibold">Impact</h2>
+          <ul className="mt-5 space-y-4 text-muted-foreground">
+            {job.points.map((t) => (
+              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                <span className="text-primary">▹</span>
+                <span><Rich text={t} /></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Reveal>
     </DetailShell>
   );
 }

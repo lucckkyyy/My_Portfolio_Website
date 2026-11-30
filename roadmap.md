@@ -6,3 +6,4 @@
 - [x] Update the greeting and add screenshot-style Projects and Experience hover menus
 - [x] Verify desktop hover, phone taps, and detail-page navigation; request publication
 - [ ] Add a hero image to every experience and project detail page, with the text below it revealed on scroll (waiting on images from the owner)
+  - Done: healthnet, math-instructor. Still waiting on: utmc-analyst-2, utmc-analyst-1, amazon-recommender, plc-pump-controller (add `image` in src/data/portfolio.ts).
