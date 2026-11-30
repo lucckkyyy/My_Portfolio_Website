@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { contact, experience, projects } from "@/data/portfolio";
 
-export function PortfolioMenu({ kind, active = false }: { kind: "projects" | "experience"; active?: boolean }) {
+export function PortfolioMenu({ kind, active = false, replaceItems = false }: { kind: "projects" | "experience"; active?: boolean; replaceItems?: boolean }) {
   const items = kind === "projects" ? projects : experience;
   const label = kind === "projects" ? "Projects" : "Experience";
   return (
@@ -31,7 +31,7 @@ export function PortfolioMenu({ kind, active = false }: { kind: "projects" | "ex
               {items.map((item) => (
                 <li key={item.slug}>
                   <NavigationMenuLink asChild>
-                    <Link to={kind === "projects" ? "/projects/$slug" : "/experience/$slug"} params={{ slug: item.slug }} className="group block rounded-sm px-3 py-2.5 text-sm leading-relaxed text-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:bg-accent focus-visible:text-primary focus-visible:outline-none">
+                    <Link to={kind === "projects" ? "/projects/$slug" : "/experience/$slug"} params={{ slug: item.slug }} replace={replaceItems} className="group block rounded-sm px-3 py-2.5 text-sm leading-relaxed text-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:bg-accent focus-visible:text-primary focus-visible:outline-none">
                       <span className="link-underline">{item.title}</span>
                     </Link>
                   </NavigationMenuLink>
