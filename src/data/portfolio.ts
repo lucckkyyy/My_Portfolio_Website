@@ -31,7 +31,9 @@ export const education = {
   ],
 };
 
-export type Job = { slug: string; title: string; org?: string; orgUrl?: string; date: string; points: string[] };
+export type DetailImg = { src: string; alt: string; width: number; height: number; caption?: string; fit?: "cover" | "contain" };
+
+export type Job = { slug: string; title: string; org?: string; orgUrl?: string; date: string; points: string[]; image?: DetailImg };
 export const experience: Job[] = [
   {
     slug: "utmc-analyst-2",
@@ -66,10 +68,17 @@ export const experience: Job[] = [
         "Built a personalized lesson plan for each of the **10+** students and tracked progress with regular assessments to pinpoint and close individual learning gaps.",
         "Raised student grades and academic confidence by adapting my teaching to each learner's gaps, turning struggling topics into strengths.",
     ],
+    image: {
+      src: "/images/math-instructor.webp",
+      alt: "Aryan teaching at a whiteboard filled with calculus and differential equations",
+      width: 1456,
+      height: 819,
+      caption: "Working through a problem at the whiteboard.",
+    },
   },
 ];
 
-export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[] };
+export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[]; image?: DetailImg };
 export const projects: Project[] = [
   {
     category: "Networking & Security",
@@ -83,6 +92,14 @@ export const projects: Project[] = [
       "Diagnosed **4** injected faults (trunk, DHCP, ACL order, gateway), with a root-cause analysis for each.",
     ],
     tags: ["Cisco Packet Tracer", "VLANs", "ACLs", "AAA", "Syslog"],
+    image: {
+      src: "/images/healthnet-topology.webp",
+      alt: "HealthNet network topology in Cisco Packet Tracer: an edge router and core switch connecting clinical, admin, server and guest segments",
+      width: 1080,
+      height: 595,
+      caption: "HealthNet topology, built and tested in Cisco Packet Tracer.",
+      fit: "contain",
+    },
   },
   {
     category: "AI & Cloud",
