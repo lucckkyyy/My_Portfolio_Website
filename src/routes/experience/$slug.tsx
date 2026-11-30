@@ -45,8 +45,8 @@ function JobPage() {
         {job.image && <DetailImage image={job.image} />}
       </div>
       <Reveal className="mt-12">
-        {job.story && <div className="mb-8"><Story rows={job.story} /></div>}
-        <section className="rounded-xl border border-border bg-card p-8">
+        {job.story ? <Story title="What I did and how" text={job.story} /> : (
+          <section className="rounded-xl border border-border bg-card p-8">
           <h2 className="font-display text-2xl font-semibold">Impact</h2>
           <ul className="mt-5 space-y-4 text-muted-foreground">
             {job.points.map((t) => (
@@ -57,6 +57,7 @@ function JobPage() {
             ))}
           </ul>
         </section>
+        )}
       </Reveal>
     </DetailShell>
   );

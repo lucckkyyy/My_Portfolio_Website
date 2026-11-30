@@ -46,9 +46,9 @@ function ProjectPage() {
       </div>
 
       <Reveal className="mt-12">
-        {p.story && <div className="mb-8"><Story rows={p.story} /></div>}
         <Tags items={p.tags} />
-        <section className="mt-8 rounded-xl border border-border bg-card p-8">
+        {p.story ? <div className="mt-8"><Story title="How I built it" text={p.story} /></div> : (
+          <section className="mt-8 rounded-xl border border-border bg-card p-8">
           <h2 className="font-display text-2xl font-semibold">What I built</h2>
           <ul className="mt-5 space-y-4 text-muted-foreground">
             {p.points.map((t) => (
@@ -59,6 +59,7 @@ function ProjectPage() {
             ))}
           </ul>
         </section>
+        )}
 
         <div className="mt-10 flex flex-wrap gap-3">
           <a href={p.url} target="_blank" rel="noreferrer" className="btn-fill rounded-full px-6 py-2.5 text-sm font-medium">
