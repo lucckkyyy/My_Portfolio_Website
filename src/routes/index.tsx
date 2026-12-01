@@ -1,3 +1,4 @@
+import { LocationPin } from "@/components/portfolio/LocationPin";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Reveal, Rich, SectionTitle, Tags } from "@/components/portfolio/Reveal";
@@ -113,14 +114,13 @@ function Index() {
               <Typed text={heroCommand} />
             </p>
             <p className="mt-6 max-w-xl text-muted-foreground">
-              I'm a Computer Science &amp; Engineering senior at the University of Toledo who builds intelligent,
-              scalable software, with hands-on depth in machine learning, AI agents, and cloud-native systems.
+              I'm Aryan, a Computer Science &amp; Engineering student at the University of Toledo. I'm interested in
+              automation, cloud, and DevOps, and I enjoy working with Linux and AWS services. I'm always looking to
+              learn something new and to connect with people who want to solve real problems and build useful things.
             </p>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              As an IT Systems and Infrastructure Analyst at UTMC, I secure and support <strong className="font-semibold text-foreground">500+</strong> clinical
-              endpoints in a 24/7, zero-downtime hospital environment, specializing in identity and access management,
-              endpoint hardening, and HIPAA/NIST-aligned compliance. Outside of work, I bring the same rigor to
-              segmented network design, cloud automation, and PLC-controlled industrial systems.
+              You'll find my experience, my projects, and my education on this site. My hope is that once you've
+              clicked through, you'll know a little more about who I am and the engineer I want to become. Enjoy!
             </p>
           </div>
          <div className="relative mx-auto w-full max-w-[400px]">
@@ -135,6 +135,17 @@ function Index() {
         </div>
         </section>
 
+        <Reveal id="my-portfolio" className="py-16">
+          <SectionTitle title="My Portfolio" />
+          <p className="max-w-3xl leading-relaxed text-muted-foreground">
+            I built this website to share my work in a visual, easy-to-follow way. Each experience is a look at what
+            I've been lucky to work on and what I learned along the way, and each project shows how I approach a
+            problem, from the first idea to the finished build. I want this site to show how I work and what I care
+            about: building things that are reliable, well thought out, and useful. I'm excited for the chances ahead
+            to keep learning and building.
+          </p>
+        </Reveal>
+
         <Reveal id="experience" className="py-16">
           <SectionTitle index="01" title="Work Experience" />
           <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-8">
@@ -146,9 +157,15 @@ function Index() {
                     <div className="min-w-0">
                       <h3 className="font-display text-lg font-semibold">{job.title}</h3>
                       {job.org && (
-                        <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline text-sm text-primary">
-                          @ {job.org}
-                        </a>
+                        job.orgUrl ? (
+                          <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-primary">
+                            <LocationPin /> {job.org}
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-sm text-primary">
+                            <LocationPin /> {job.org}
+                          </span>
+                        )
                       )}
                     </div>
                     <span className="shrink-0 text-sm text-cream">{job.date}</span>
@@ -276,8 +293,15 @@ function Index() {
         </Reveal>
       </main>
 
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Aryan Rajguru. All rights reserved.
+      <footer className="flex flex-col items-center gap-4 border-t border-border py-8 text-center text-sm text-muted-foreground">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 transition-colors hover:border-primary hover:text-primary"
+        >
+          <span aria-hidden="true">↑</span> Back to top
+        </button>
+        <span>© {new Date().getFullYear()} by Aryan Rajguru</span>
       </footer>
     </div>
   );
