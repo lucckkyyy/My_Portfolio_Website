@@ -109,9 +109,9 @@ export const projects: Project[] = [
     tags: ["Cisco Packet Tracer", "VLANs", "ACLs", "AAA", "Syslog"],
     image: {
       src: "/images/healthnet-topology.webp",
-      alt: "HealthNet network topology in Cisco Packet Tracer: an edge router and core switch connecting clinical, admin, server and guest segments",
-      width: 1740,
-      height: 960,
+      alt: "HealthNet network topology in Cisco Packet Tracer: an edge router and core switch connecting clinical, admin, server, and guest segments",
+      width: 1512,
+      height: 812,
       fit: "contain",
     },
     story: "Working at the University of Toledo Medical Campus showed me how much a hospital depends on its network being both secure and available, so I designed HealthNet to model that environment. In Cisco Packet Tracer I segmented the network into 6 VLANs behind least-privilege ACLs, so every zone can reach only what it needs, and verified the design with 20/20 allow/deny tests. I hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to 8 NIST 800-53 controls. I then diagnosed 4 injected faults (trunk, DHCP, ACL order, and gateway) and documented a root-cause analysis for each.",
