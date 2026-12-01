@@ -47,7 +47,7 @@ function ProjectPage() {
 
       <Reveal className="mt-12">
         <Tags items={p.tags} />
-        {p.story ? <div className="mt-8"><Story title="How I built it" text={p.story} /></div> : (
+        {p.story ? <div className="mt-8"><Story title="Project Overview" text={p.story} /></div> : (
           <section className="mt-8 rounded-xl border border-border bg-card p-8">
           <h2 className="font-display text-2xl font-semibold">What I built</h2>
           <ul className="mt-5 space-y-4 text-muted-foreground">
