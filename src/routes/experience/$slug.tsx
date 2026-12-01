@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
+import { LocationPin } from "@/components/portfolio/LocationPin";
 import { DetailImage, Story } from "@/components/portfolio/DetailImage";
 import { Reveal, Rich } from "@/components/portfolio/Reveal";
 import { findJob } from "@/data/portfolio";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/experience/$slug")({
   head: ({ loaderData }) => {
     const j = loaderData?.job;
     const title = j ? `${j.title} | Aryan Rajguru` : "Experience | Aryan Rajguru";
-    const desc = j ? `${j.title}${j.org ? ` at ${j.org}` : ""}, ${j.date}.` : "Experience of Aryan Rajguru.";
+    const desc = j ? `${j.title}${j.org ? (j.orgUrl ? ` at ${j.org}` : ` (${j.org})`) : ""}, ${j.date}.` : "Experience of Aryan Rajguru.";
     return {
       meta: [
         { title },
@@ -40,7 +41,15 @@ function JobPage() {
         <span className="text-sm text-cream">{job.date}</span>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{job.title}</h1>
         {job.org && (
-          <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline mt-3 inline-block text-lg text-primary">@ {job.org}</a>
+          job.orgUrl ? (
+            <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline mt-3 inline-flex items-center gap-1.5 text-lg text-primary">
+              <LocationPin /> {job.org}
+            </a>
+          ) : (
+            <span className="mt-3 inline-flex items-center gap-1.5 text-lg text-primary">
+              <LocationPin /> {job.org}
+            </span>
+          )
         )}
         {job.image && <DetailImage image={job.image} />}
       </div>

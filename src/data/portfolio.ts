@@ -76,6 +76,7 @@ export const experience: Job[] = [
   {
     slug: "math-instructor",
     title: "Mathematics Instructor",
+    org: "Self-employed · Part-time",
     date: "May 2025 - Jul 2025",
     points: [
         "Taught **10+** students arithmetic, algebra, geometry, and statistics over a **3-month** term, running one-on-one and small-group sessions on Zoom and Google Classroom.",
@@ -99,7 +100,7 @@ export const projects: Project[] = [
     slug: "healthnet",
     title: "HealthNet - Segmented Clinical Network",
     url: "https://github.com/lucckkyyy/careguard-network",
-    hook: "A hospital-style network where every zone only talks to who it should.",
+    hook: "Hospital network design with six segmented VLANs ensuring security and reliability.",
     points: [
       "Segmented **6 VLANs** behind least-privilege ACLs, passing **20/20** allow/deny tests.",
       "Hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to **8** NIST 800-53 controls.",
@@ -120,7 +121,7 @@ export const projects: Project[] = [
     slug: "amazon-recommender",
     title: "Amazon Product Recommender Chatbot",
     url: "https://github.com/lucckkyyy/Amazon_Product_Recommender_Chatbot",
-    hook: "Ask for a product in plain English and get answers from 500K+ listings.",
+    hook: "Natural-language product search powered by RAG, across more than 500K listings.",
     points: [
       "Built a context-aware RAG chatbot with LangChain, Groq LLM, and HuggingFace embeddings, reaching **90%** retrieval accuracy.",
       "Stored vectors in Astra DB and shipped the whole pipeline containerized on Kubernetes (GCP).",
@@ -140,7 +141,7 @@ export const projects: Project[] = [
     slug: "plc-pump-controller",
     title: "PLC Pump Controller - Three-Pump Batching Station",
     url: "https://github.com/lucckkyyy/plc-pump-controller",
-    hook: "A pump station that keeps running when a pump fails.",
+    hook: "Pump station automation that keeps running through a pump failure, reducing the risk of downtime.",
     points: [
       "Automated a three-pump tank batching process in Rockwell RSLogix, passing **5/5** test scenarios.",
       "Built fail detection, lead/lag rotation, and latched alarms for automatic standby switchover in **100%** of failure tests.",
