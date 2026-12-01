@@ -135,17 +135,6 @@ function Index() {
         </div>
         </section>
 
-        <Reveal id="my-portfolio" className="py-16">
-          <SectionTitle title="My Portfolio" />
-          <p className="max-w-3xl leading-relaxed text-muted-foreground">
-            I built this website to share my work in a visual, easy-to-follow way. Each experience is a look at what
-            I've been lucky to work on and what I learned along the way, and each project shows how I approach a
-            problem, from the first idea to the finished build. I want this site to show how I work and what I care
-            about: building things that are reliable, well thought out, and useful. I'm excited for the chances ahead
-            to keep learning and building.
-          </p>
-        </Reveal>
-
         <Reveal id="experience" className="py-16">
           <SectionTitle index="01" title="Work Experience" />
           <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-8">
@@ -272,6 +261,17 @@ function Index() {
               </Card>
             ))}
           </div>
+        </Reveal>
+
+        <Reveal id="my-portfolio" className="py-16">
+          <SectionTitle title="My Portfolio" />
+          <p className="max-w-3xl leading-relaxed text-muted-foreground">
+            I built this website to share my work in a visual, easy-to-follow way. Each experience is a look at what
+            I've been lucky to work on and what I learned along the way, and each project shows how I approach a
+            problem, from the first idea to the finished build. I want this site to show how I work and what I care
+            about: building things that are reliable, well thought out, and useful. I'm excited for the chances ahead
+            to keep learning and building.
+          </p>
         </Reveal>
 
         <Reveal id="contact" className="py-16 pb-24">

@@ -110,11 +110,11 @@ export const projects: Project[] = [
     image: {
       src: "/images/healthnet-topology.webp",
       alt: "HealthNet network topology in Cisco Packet Tracer: an edge router and core switch connecting clinical, admin, server and guest segments",
-      width: 1080,
-      height: 595,
+      width: 1740,
+      height: 960,
       fit: "contain",
     },
-    story: "I built HealthNet to model a hospital-style network where every zone can reach only what it needs. In Cisco Packet Tracer I segmented 6 VLANs behind least-privilege ACLs and passed 20/20 allow/deny tests. I hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to 8 NIST 800-53 controls. I then diagnosed 4 injected faults (trunk, DHCP, ACL order, and gateway) and wrote a root-cause analysis for each.",
+    story: "Working at the University of Toledo Medical Campus showed me how much a hospital depends on its network being both secure and available, so I designed HealthNet to model that environment. In Cisco Packet Tracer I segmented the network into 6 VLANs behind least-privilege ACLs, so every zone can reach only what it needs, and verified the design with 20/20 allow/deny tests. I hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to 8 NIST 800-53 controls. I then diagnosed 4 injected faults (trunk, DHCP, ACL order, and gateway) and documented a root-cause analysis for each.",
   },
   {
     category: "AI & Cloud",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
       width: 1800,
       height: 1125,
     },
-    story: "I built this chatbot so shoppers can ask for a product in plain English and get answers from 500K+ listings. It is a context-aware RAG pipeline using LangChain, a Groq LLM, and HuggingFace embeddings, with vectors stored in Astra DB, and it reached 90% retrieval accuracy. I containerized the whole pipeline and shipped it on Kubernetes on GCP, then monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
+    story: "I built this chatbot so clients can ask for a product in plain English and get accurate answers drawn from 500K+ listings. It is a context-aware RAG pipeline using LangChain, a Groq LLM, and HuggingFace embeddings, with vectors stored in Astra DB, and it reached 90% retrieval accuracy. I containerized the pipeline and deployed it on Kubernetes on GCP, with Prometheus and Grafana dashboards tracking latency, throughput, and container health.",
   },
   {
     category: "Industrial Automation",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
       width: 1165,
       height: 688,
     },
-    story: "I designed this pump station to keep running when a pump fails. I automated a three-pump tank batching process in Rockwell RSLogix, passing 5/5 test scenarios, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically.",
+    story: "I designed this pump station model to reduce downtime in industrial settings, where a single pump failure can halt an entire process. I automated a three-pump tank batching process in Rockwell RSLogix, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests, and passed 5/5 test scenarios. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically, showing the design can carry over between platforms and be applied in industry.",
   },
 ];
 
