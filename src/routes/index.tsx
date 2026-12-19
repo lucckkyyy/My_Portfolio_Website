@@ -1,4 +1,5 @@
 import { ProjectShowcase } from "@/components/portfolio/ProjectShowcase";
+import { ToolIcon, ToolMarquee } from "@/components/portfolio/ToolIcon";
 import { TechGlobe } from "@/components/portfolio/TechGlobe";
 import { LocationPin } from "@/components/portfolio/LocationPin";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -260,13 +261,19 @@ function Index() {
 
         <Reveal id="skills" className="py-16">
           <SectionTitle index="05" title="Tools & Technologies" />
+          <ToolMarquee groups={skillGroups} />
           <div className="grid gap-6 md:grid-cols-2">
             {skillGroups.map((g) => (
               <Card key={g.title}>
                 <h3 className="font-display text-xl font-semibold">{g.title}</h3>
-                <div className="mt-4">
-                  <Tags items={g.items} />
-                </div>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((t) => (
+                    <li key={t} className="inline-flex items-center gap-2 rounded-full border border-border bg-accent px-3 py-1.5 text-xs text-accent-foreground">
+                      <ToolIcon name={t} size={16} />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </Card>
             ))}
           </div>
