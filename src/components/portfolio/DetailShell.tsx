@@ -15,7 +15,7 @@ function usePrevious() {
 export function BackButton() {
   const goPrevious = usePrevious();
   return (
-    <button type="button" onClick={goPrevious} className="rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary">
+    <button type="button" onClick={goPrevious} className="btn-fill rounded-full px-6 py-2.5 text-sm font-medium">
       ← Previous
     </button>
   );
