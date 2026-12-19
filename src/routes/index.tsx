@@ -6,6 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Reveal, Rich, SectionTitle, Tags } from "@/components/portfolio/Reveal";
 import { IntroOverlay } from "@/components/portfolio/IntroOverlay";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { PortfolioMenu } from "@/components/portfolio/PortfolioMenu";
 import { awards, certifications, contact, education, experience, heroCommand, heroGreeting, projects, skillGroups } from "@/data/portfolio";
@@ -311,7 +312,7 @@ function Index() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 transition-colors hover:border-primary hover:text-primary"
+          className="btn-fill inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
         >
           <span aria-hidden="true">↑</span> Back to top
         </button>
@@ -344,11 +345,14 @@ function Bullets({ items, small }: { items: string[]; small?: boolean }) {
   );
 }
 
-function ContactRow({ label, href, value }: { label: string; href: string; value: string }) {
+const CONTACT_ICONS = { Email: Mail, Phone, LinkedIn: Linkedin, GitHub: Github } as const;
+
+function ContactRow({ label, href, value }: { label: keyof typeof CONTACT_ICONS; href: string; value: string }) {
+  const Icon = CONTACT_ICONS[label];
   const external = href.startsWith("http");
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-2">
-      <dt className="text-primary">{label}</dt>
+    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
+      <dt className="flex items-center gap-2 text-primary"><Icon size={16} strokeWidth={1.8} aria-hidden="true" />{label}</dt>
       <dd className="min-w-0 truncate">
         <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className="link-underline hover:text-primary">
           {value} ↗
