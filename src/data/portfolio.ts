@@ -96,6 +96,26 @@ export const experience: Job[] = [
 export type Project = { slug: string; category: string; title: string; url: string; hook: string; points: string[]; tags: string[]; image?: DetailImg; story?: string };
 export const projects: Project[] = [
   {
+    category: "AI & Cloud",
+    slug: "amazon-recommender",
+    title: "Amazon Product Recommender Chatbot",
+    url: "https://github.com/lucckkyyy/Amazon_Product_Recommender_Chatbot",
+    hook: "Natural-language product search powered by RAG, across more than 500K listings.",
+    points: [
+      "Built a context-aware RAG chatbot with LangChain, Groq LLM, and HuggingFace embeddings, reaching **90%** retrieval accuracy.",
+      "Stored vectors in Astra DB and shipped the whole pipeline containerized on Kubernetes (GCP).",
+      "Monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
+    ],
+    tags: ["Python", "LangChain", "RAG", "Astra DB", "Docker", "Kubernetes", "Prometheus", "Grafana"],
+    image: {
+      src: "/images/amazon-recommender.webp",
+      alt: "UI concept for the Amazon Product Recommender chatbot: a plain-English search box with three matching headphone results",
+      width: 1800,
+      height: 1125,
+    },
+    story: "I built this chatbot so clients can ask for a product in plain English and get accurate answers drawn from 500K+ listings. It is a context-aware RAG pipeline using LangChain, a Groq LLM, and HuggingFace embeddings, with vectors stored in Astra DB, and it reached 90% retrieval accuracy. I containerized the pipeline and deployed it on Kubernetes on GCP, with Prometheus and Grafana dashboards tracking latency, throughput, and container health.",
+  },
+  {
     category: "Networking & Security",
     slug: "healthnet",
     title: "HealthNet - Segmented Clinical Network",
@@ -117,26 +137,6 @@ export const projects: Project[] = [
     story: "Working at the University of Toledo Medical Campus showed me how much a hospital depends on its network being both secure and available, so I designed HealthNet to model that environment. In Cisco Packet Tracer I segmented the network into 6 VLANs behind least-privilege ACLs, so every zone can reach only what it needs, and verified the design with 20/20 allow/deny tests. I hardened access with SSH-only management, role-based AAA, port security, and a blackhole native VLAN, mapped to 8 NIST 800-53 controls. I then diagnosed 4 injected faults (trunk, DHCP, ACL order, and gateway) and documented a root-cause analysis for each.",
   },
   {
-    category: "AI & Cloud",
-    slug: "amazon-recommender",
-    title: "Amazon Product Recommender Chatbot",
-    url: "https://github.com/lucckkyyy/Amazon_Product_Recommender_Chatbot",
-    hook: "Natural-language product search powered by RAG, across more than 500K listings.",
-    points: [
-      "Built a context-aware RAG chatbot with LangChain, Groq LLM, and HuggingFace embeddings, reaching **90%** retrieval accuracy.",
-      "Stored vectors in Astra DB and shipped the whole pipeline containerized on Kubernetes (GCP).",
-      "Monitored it live with Prometheus and Grafana dashboards for latency, throughput, and container health.",
-    ],
-    tags: ["Python", "LangChain", "RAG", "Astra DB", "Docker", "Kubernetes", "Prometheus", "Grafana"],
-    image: {
-      src: "/images/amazon-recommender.webp",
-      alt: "UI concept for the Amazon Product Recommender chatbot: a plain-English search box with three matching headphone results",
-      width: 1800,
-      height: 1125,
-    },
-    story: "I built this chatbot so clients can ask for a product in plain English and get accurate answers drawn from 500K+ listings. It is a context-aware RAG pipeline using LangChain, a Groq LLM, and HuggingFace embeddings, with vectors stored in Astra DB, and it reached 90% retrieval accuracy. I containerized the pipeline and deployed it on Kubernetes on GCP, with Prometheus and Grafana dashboards tracking latency, throughput, and container health.",
-  },
-  {
     category: "Industrial Automation",
     slug: "plc-pump-controller",
     title: "PLC Pump Controller - Three-Pump Batching Station",
@@ -149,10 +149,10 @@ export const projects: Project[] = [
     ],
     tags: ["Rockwell RSLogix", "Siemens TIA Portal", "S7-PLCSIM", "Ladder Logic"],
     image: {
-      src: "/images/plc-pump-controller.webp",
-      alt: "Siemens TIA Portal ladder logic for the pump controller next to a hand-built panel of red, yellow, and green indicator lights",
-      width: 1165,
-      height: 688,
+      src: "/images/plc-hmi.webp",
+      alt: "Operator screen for the three-pump batching station showing the tank level, three pumps with one running as lead, alarms, and the ladder logic rung that runs the lead pump",
+      width: 2400,
+      height: 1500,
     },
     story: "I designed this pump station model to reduce downtime in industrial settings, where a single pump failure can halt an entire process. I automated a three-pump tank batching process in Rockwell RSLogix, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests, and passed 5/5 test scenarios. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically, showing the design can carry over between platforms and be applied in industry.",
   },

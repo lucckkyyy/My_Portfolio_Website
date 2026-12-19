@@ -180,33 +180,6 @@ function Index() {
 
         <ProjectShowcase />
 
-        <Reveal id="project-cards" className="pb-16 pt-4">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {projects.map((p) => (
-              <Link
-                key={p.slug}
-                to="/projects/$slug"
-                params={{ slug: p.slug }}
-                className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-glow"
-              >
-                <span className="text-xs uppercase tracking-widest text-primary">{p.category}</span>
-                <h3 className="mt-3 font-display text-xl font-semibold leading-snug">
-                  {p.title}{" "}
-                  <span className="inline-block text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-                </h3>
-                <p className="mt-2 text-sm text-cream">{p.hook}</p>
-                <div className="flex-1">
-                  <Bullets items={p.points} small />
-                </div>
-                <div className="mt-6">
-                  <Tags items={p.tags} />
-                </div>
-                <span className="link-underline mt-6 self-start text-sm font-medium text-primary">Read case study →</span>
-              </Link>
-            ))}
-          </div>
-        </Reveal>
-
         <Reveal id="education" className="py-16">
           <SectionTitle index="03" title="Education" />
           <div className="grid gap-6 md:grid-cols-2">
