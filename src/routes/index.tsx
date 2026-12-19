@@ -267,22 +267,29 @@ function Index() {
           <SectionTitle index="06" title="Get in touch" />
           <div className="grid gap-12 md:grid-cols-2">
             <div>
-              <a href={contact.linkedin} target="_blank" rel="noreferrer" className="mb-6 inline-block" aria-label="Aryan Rajguru on LinkedIn">
-                <span className="relative block h-16 w-16">
-                  <img
-                    src="/profile.png"
-                    alt="Aryan Rajguru"
-                    width={254}
-                    height={254}
-                    loading="lazy"
-                    className="h-16 w-16 rounded-full border-2 border-primary/60 object-cover transition-transform hover:scale-105"
-                  />
-                  <span className="absolute bottom-0 right-0 flex h-3.5 w-3.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                    <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-background bg-emerald-400" />
+              <div className="mb-8 flex items-center gap-4">
+                <a href={contact.linkedin} target="_blank" rel="noreferrer" className="shrink-0" aria-label="Aryan Rajguru on LinkedIn">
+                  <span className="relative block h-16 w-16">
+                    <img
+                      src="/profile.png"
+                      alt="Aryan Rajguru"
+                      width={254}
+                      height={254}
+                      loading="lazy"
+                      className="h-16 w-16 rounded-full border-2 border-primary/60 object-cover transition-transform hover:scale-105"
+                    />
+                    <span className="absolute bottom-0 right-0 flex h-3.5 w-3.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                      <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-background bg-emerald-400" />
+                    </span>
                   </span>
-                </span>
-              </a>
+                </a>
+                <div>
+                  <div className="text-lg font-semibold text-cream">Aryan Rajguru</div>
+                  <div className="text-sm text-muted-foreground">Computer Science &amp; Engineering · Univ. of Toledo</div>
+                  <div className="mt-0.5 text-sm text-primary">Open to opportunities</div>
+                </div>
+              </div>
               <dl className="space-y-4 text-sm">
                 <ContactRow label="Email" href={`mailto:${contact.email}`} value={contact.email} />
                 <ContactRow label="Phone" href={contact.phoneHref} value={contact.phone} />
