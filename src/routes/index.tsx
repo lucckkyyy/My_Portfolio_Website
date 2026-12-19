@@ -1,3 +1,4 @@
+import { TechGlobe } from "@/components/portfolio/TechGlobe";
 import { LocationPin } from "@/components/portfolio/LocationPin";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -137,36 +138,42 @@ function Index() {
 
         <Reveal id="experience" className="py-16">
           <SectionTitle index="01" title="Work Experience" />
-          <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-8">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <ol className="relative space-y-10 border-l border-border/70 pl-7 sm:pl-9">
             {experience.map((job) => (
               <li key={job.title + job.date} className="relative">
-                <span className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-primary bg-background sm:-left-[39px]" />
-                <Card>
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="min-w-0">
-                      <h3 className="font-display text-lg font-semibold">{job.title}</h3>
-                      {job.org && (
-                        job.orgUrl ? (
-                          <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline inline-flex items-center gap-1 text-sm text-primary">
-                            <LocationPin /> {job.org}
-                          </a>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-sm text-primary">
-                            <LocationPin /> {job.org}
-                          </span>
-                        )
-                      )}
-                    </div>
-                    <span className="shrink-0 text-sm text-cream">{job.date}</span>
-                  </div>
-                  <Bullets items={job.points} />
-                  <Link to="/experience/$slug" params={{ slug: job.slug }} className="link-underline mt-5 inline-block text-sm font-medium text-primary">
-                    View experience →
-                  </Link>
-                </Card>
+                <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-2 border-primary bg-background shadow-[0_0_10px_rgba(210,180,140,0.45)] sm:-left-[45px]" />
+                <p className="text-xs font-semibold uppercase tracking-wider text-cream">{job.date}</p>
+                <h3 className="mt-1 font-display text-xl font-semibold">{job.title}</h3>
+                {job.org && (
+                  job.orgUrl ? (
+                    <a href={job.orgUrl} target="_blank" rel="noreferrer" className="link-underline mt-0.5 inline-flex items-center gap-1 text-base text-primary">
+                      <LocationPin /> {job.org}
+                    </a>
+                  ) : (
+                    <span className="mt-0.5 inline-flex items-center gap-1 text-base text-primary">
+                      <LocationPin /> {job.org}
+                    </span>
+                  )
+                )}
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                  {job.points.map((t) => (
+                    <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                      <span className="mt-[0.5em] h-1.5 w-1.5 rounded-full border border-primary" />
+                      <span><Rich text={t} /></span>
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/experience/$slug" params={{ slug: job.slug }} className="link-underline mt-4 inline-block text-sm font-medium text-primary">
+                  View experience →
+                </Link>
               </li>
             ))}
           </ol>
+          <div className="lg:sticky lg:top-24">
+            <TechGlobe />
+          </div>
+          </div>
         </Reveal>
 
         <Reveal id="projects" className="py-16">
