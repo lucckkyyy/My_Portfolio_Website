@@ -9,12 +9,24 @@ export function ProjectShowcase() {
   const wrap = useRef<HTMLElement>(null);
   const zone = useRef<HTMLDivElement>(null);
   const [zw, setZw] = useState(640);
-  const [pos, setPos] = useState(0); // 0 .. items.length - 1
+  const [pos, setPos] = useState(0); // 0 .. items.length - 1 (smoothed)
+  const target = useRef(0);
   const items = projects.filter((p) => p.image);
   const n = items.length;
 
   useEffect(() => {
     let raf = 0;
+    let loop = 0;
+    // The laptops follow the scroll with a little inertia, so the motion stays smooth.
+    const follow = () => {
+      loop = 0;
+      setPos((cur) => {
+        const diff = target.current - cur;
+        if (Math.abs(diff) < 0.0008) return target.current;
+        loop = requestAnimationFrame(follow);
+        return cur + diff * 0.14;
+      });
+    };
     const update = () => {
       raf = 0;
       const el = wrap.current;
@@ -25,14 +37,15 @@ export function ProjectShowcase() {
       // Each project rests for a while (crisp), then slides to the next one over the middle of the gap.
       const raw = p * (n - 1);
       const base = Math.min(n - 2, Math.floor(raw));
-      const t = Math.min(1, Math.max(0, (raw - base - 0.3) / 0.4));
-      setPos(n > 1 ? base + t * t * (3 - 2 * t) : 0);
+      const t = Math.min(1, Math.max(0, (raw - base - 0.22) / 0.56));
+      target.current = n > 1 ? base + t * t * t * (t * (t * 6 - 15) + 10) : 0;
+      if (!loop) loop = requestAnimationFrame(follow);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); if (loop) cancelAnimationFrame(loop); };
   }, [n]);
 
   useEffect(() => {
@@ -61,27 +74,33 @@ export function ProjectShowcase() {
           <SectionTitle index="02" title="Featured projects" />
           <div className="grid items-center gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
             {/* Laptops ride along a track from right to left as you scroll */}
-            <div ref={zone} className="marquee-mask relative w-full overflow-hidden" style={{ height: Math.round(lw * 0.72) }}>
-              <div className="absolute left-0 top-0 flex h-full items-center" style={{ gap, transform: `translate3d(${Math.round(zw / 2 - lw / 2 - pos * (lw + gap))}px,0,0)` }}>
-                {items.map((p, i) => {
-                  const d = Math.max(-1, Math.min(1, i - pos));
-                  const a = Math.abs(d);
-                  const still = a < 0.004;
-                  return (
-                    <div
-                      key={p.slug}
-                      className="shrink-0"
-                      style={{
-                        width: lw,
-                        opacity: still ? 1 : 1 - a * 0.55,
-                        transform: still ? "none" : `scale(${(1 - a * 0.1).toFixed(3)}) rotateY(${(-d * 18).toFixed(2)}deg)`,
-                      }}
-                    >
-                      <Laptop image={p.image!} tilt={false} priority={i === 0} />
-                    </div>
-                  );
-                })}
-              </div>
+            <div ref={zone} className="arc-zone relative w-full overflow-hidden" style={{ height: Math.round(lw * 0.8) }}>
+              {items.map((p, i) => {
+                const d = i - pos;
+                const a = Math.abs(d);
+                if (a > 1.6) return null;
+                const still = a < 0.004;
+                // Laptops ride a semicircle: they rise from the lower right, pass over the top, and sweep down to the left.
+                const th = Math.max(-1.4, Math.min(1.4, d)) * 0.78; // radians
+                const R = lw * 1.25;
+                const x = Math.round(R * Math.sin(th));
+                const y = Math.round(R * (1 - Math.cos(th)));
+                return (
+                  <div
+                    key={p.slug}
+                    className="absolute top-1/2"
+                    style={{
+                      width: lw,
+                      left: Math.round(zw / 2 - lw / 2),
+                      marginTop: -Math.round(lw * 0.36),
+                      opacity: still ? 1 : Math.max(0, 1 - Math.min(1, a) * 1.3),
+                      transform: still ? "none" : `translate3d(${x}px,${y}px,0) rotate(${(th * 0.35).toFixed(3)}rad) scale(${(1 - Math.min(1, a) * 0.1).toFixed(3)})`,
+                    }}
+                  >
+                    <Laptop image={p.image!} tilt={false} priority={i === 0} />
+                  </div>
+                );
+              })}
             </div>
 
             {/* Details for the project on screen */}

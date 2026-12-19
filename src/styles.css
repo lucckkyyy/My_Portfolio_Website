@@ -231,3 +231,5 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .tool-marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+.arc-zone { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 82%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 82%, transparent); mask-composite: intersect; }
