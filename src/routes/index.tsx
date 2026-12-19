@@ -283,17 +283,19 @@ function Index() {
                   </span>
                 </span>
               </a>
-              <p className="text-lg text-cream">
-                I'd love to hear from you. Whether you have a question or just want to chat, shoot me a message!
-              </p>
-              <dl className="mt-8 space-y-4 text-sm">
+              <dl className="space-y-4 text-sm">
                 <ContactRow label="Email" href={`mailto:${contact.email}`} value={contact.email} />
                 <ContactRow label="Phone" href={contact.phoneHref} value={contact.phone} />
                 <ContactRow label="LinkedIn" href={contact.linkedin} value="linkedin.com/in/aryanrajguru" />
                 <ContactRow label="GitHub" href={contact.github} value="github.com/lucckkyyy" />
               </dl>
             </div>
-            <ContactForm />
+            <div>
+              <p className="mb-6 text-lg text-cream">
+                I'd love to hear from you. Whether you have a question or just want to chat, shoot me a message!
+              </p>
+              <ContactForm />
+            </div>
           </div>
         </Reveal>
       </main>
