@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Star = {
   a: number; // angle from the centre of the screen
@@ -12,12 +12,29 @@ type Star = {
 };
 
 const STAR_COLORS = ["255,255,255", "255,255,255", "255,255,255", "186,208,255", "160,190,255", "255,226,186", "255,206,160"];
+// Lives for the whole page load, like the intro itself.
+let sessionIntroSeen = false;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
 
 /** Full-screen galaxy: Milky Way band, twinkling stars, stars that fly toward you on scroll, shooting stars. */
 export function Galaxy() {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Hidden until the "Hello World" intro is finished (so stars never flash behind it), then fades in.
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const onHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!onHome || reduced || sessionIntroSeen) {
+      const id = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const show = () => { sessionIntroSeen = true; setShown(true); };
+    window.addEventListener("intro:fading", show, { once: true });
+    const safety = setTimeout(show, 4500);
+    return () => { window.removeEventListener("intro:fading", show); clearTimeout(safety); };
+  }, []);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -211,5 +228,5 @@ export function Galaxy() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />;
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`} />;
 }

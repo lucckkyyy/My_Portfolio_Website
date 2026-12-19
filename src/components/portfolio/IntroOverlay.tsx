@@ -14,12 +14,14 @@ export function IntroOverlay() {
     if (phase === "done") return;
     introPlayed = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.dispatchEvent(new Event("intro:fading"));
       setPhase("done");
       return;
     }
     const timers: ReturnType<typeof setTimeout>[] = [];
     for (let i = 1; i <= TEXT.length; i++) timers.push(setTimeout(() => setN(i), 300 + i * 120));
     timers.push(setTimeout(() => setPhase("fading"), 2800));
+    timers.push(setTimeout(() => window.dispatchEvent(new Event("intro:fading")), 2800));
     timers.push(setTimeout(() => setPhase("done"), 3600));
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -28,7 +30,10 @@ export function IntroOverlay() {
   return (
     <div
       aria-hidden="true"
-      onClick={() => setPhase("done")}
+      onClick={() => {
+        window.dispatchEvent(new Event("intro:fading"));
+        setPhase("done");
+      }}
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background transition-opacity duration-700 ${
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
