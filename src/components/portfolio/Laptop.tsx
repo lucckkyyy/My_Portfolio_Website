@@ -32,9 +32,8 @@ export function Laptop({ image, tilt = true, priority = false, screen }: { image
             <span className="laptop-glare" />
           </div>
           <span className="laptop-cam" />
-          <div className="laptop-chin">MacBook Pro</div>
         </div>
-        <div className="laptop-base"><span className="laptop-notch" /></div>
+        <div className="laptop-base"><span className="laptop-notch"><span className="laptop-name">MacBook Pro</span></span></div>
       </div>
       <div className="laptop-shadow" />
     </div>
