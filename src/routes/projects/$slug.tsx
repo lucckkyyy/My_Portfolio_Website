@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
+import { BackButton, DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
 import { Story } from "@/components/portfolio/DetailImage";
 import { Laptop } from "@/components/portfolio/Laptop";
 import { DemoScreen, hasDemo } from "@/components/portfolio/demos";
@@ -74,6 +74,7 @@ function ProjectPage() {
           <a href={p.url} target="_blank" rel="noreferrer" className="btn-fill rounded-full px-6 py-2.5 text-sm font-medium">
             View code on GitHub ↗
           </a>
+          <BackButton />
         </div>
       </Reveal>
 

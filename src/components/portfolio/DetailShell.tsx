@@ -2,17 +2,30 @@ import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PortfolioMenu } from "@/components/portfolio/PortfolioMenu";
 
-export function DetailShell({ children }: { children: ReactNode }) {
+/** Goes back to the exact spot you came from. If this page was opened directly, goes to its home section instead. */
+function usePrevious() {
   const router = useRouter();
+  const onExperience = useRouterState({ select: (state) => state.location.pathname.startsWith("/experience") });
+  return () => {
+    if (router.history.canGoBack()) router.history.back();
+    else router.navigate({ to: "/", hash: onExperience ? "experience" : "projects" });
+  };
+}
+
+export function BackButton() {
+  const goPrevious = usePrevious();
+  return (
+    <button type="button" onClick={goPrevious} className="rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary">
+      ← Previous
+    </button>
+  );
+}
+
+export function DetailShell({ children }: { children: ReactNode }) {
   const onExperience = useRouterState({ select: (state) => state.location.pathname.startsWith("/experience") });
   const first = onExperience ? "experience" : "projects";
   const second = onExperience ? "projects" : "experience";
-
-  // Go back to the exact spot on the home page. If this page was opened directly, go to its home section instead.
-  const goPrevious = () => {
-    if (router.history.canGoBack()) router.history.back();
-    else router.navigate({ to: "/", hash: first });
-  };
+  const goPrevious = usePrevious();
 
   return (
     <div className="min-h-screen">

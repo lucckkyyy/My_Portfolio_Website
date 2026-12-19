@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
+import { BackButton, DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
 import { LocationPin } from "@/components/portfolio/LocationPin";
 import { DetailImage, Story } from "@/components/portfolio/DetailImage";
 import { Reveal, Rich } from "@/components/portfolio/Reveal";
@@ -67,6 +67,7 @@ function JobPage() {
           </ul>
         </section>
         )}
+        <div className="mt-10 flex flex-wrap gap-3"><BackButton /></div>
       </Reveal>
     </DetailShell>
   );
