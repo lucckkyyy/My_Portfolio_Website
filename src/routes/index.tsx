@@ -287,7 +287,7 @@ function Index() {
                 <div>
                   <div className="text-lg font-semibold text-cream">Aryan Rajguru</div>
                   <div className="text-sm text-muted-foreground">Computer Science &amp; Engineering · Univ. of Toledo</div>
-                  <div className="mt-0.5 text-sm text-primary">Open to opportunities</div>
+                  <div className="mt-0.5 text-sm text-primary">Always open to new ideas</div>
                 </div>
               </div>
               <dl className="space-y-4 text-sm">
