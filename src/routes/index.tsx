@@ -268,6 +268,26 @@ function Index() {
           <div className="grid gap-12 md:grid-cols-2">
             <ContactForm />
             <div>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="mb-6 inline-flex items-center gap-3 rounded-full border border-border bg-card/60 py-1.5 pl-1.5 pr-4 text-sm text-cream transition-colors hover:border-primary"
+              >
+                <span className="relative h-11 w-11 shrink-0">
+                  <img
+                    src="/aryan.jpg"
+                    alt="Aryan Rajguru"
+                    loading="lazy"
+                    className="h-11 w-11 rounded-full border border-primary/60 object-cover object-top"
+                  />
+                  <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                    <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-background bg-emerald-400" />
+                  </span>
+                </span>
+                <span>Available now · usually replies fast</span>
+              </a>
               <p className="text-lg text-cream">
                 I'd love to hear from you. Whether you have a question or just want to chat, shoot me a message!
               </p>
