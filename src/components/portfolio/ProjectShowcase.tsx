@@ -4,49 +4,23 @@ import { Laptop } from "@/components/portfolio/Laptop";
 import { Rich, SectionTitle } from "@/components/portfolio/Reveal";
 import { projects } from "@/data/portfolio";
 
-/** Scrolling slides from one laptop to the next. The details of the project on screen sit beside its laptop. */
+/**
+ * Scrolling slides from one laptop to the next. The details of the project on screen sit beside its laptop.
+ * The motion is written straight to the page on every screen refresh (no React renders), with time-based easing,
+ * so it stays smooth on 60, 144 or 240 Hz screens.
+ */
 export function ProjectShowcase() {
   const wrap = useRef<HTMLElement>(null);
   const zone = useRef<HTMLDivElement>(null);
+  const laptopEls = useRef<(HTMLDivElement | null)[]>([]);
+  const descEls = useRef<(HTMLElement | null)[]>([]);
   const [zw, setZw] = useState(640);
-  const [pos, setPos] = useState(0); // 0 .. items.length - 1 (smoothed)
-  const target = useRef(0);
+  const [active, setActive] = useState(0);
   const items = projects.filter((p) => p.image);
   const n = items.length;
-
-  useEffect(() => {
-    let raf = 0;
-    let loop = 0;
-    // The laptops follow the scroll with a little inertia, so the motion stays smooth.
-    const follow = () => {
-      loop = 0;
-      setPos((cur) => {
-        const diff = target.current - cur;
-        if (Math.abs(diff) < 0.0008) return target.current;
-        loop = requestAnimationFrame(follow);
-        return cur + diff * 0.14;
-      });
-    };
-    const update = () => {
-      raf = 0;
-      const el = wrap.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      // Each project rests for a while (crisp), then slides to the next one over the middle of the gap.
-      const raw = p * (n - 1);
-      const base = Math.min(n - 2, Math.floor(raw));
-      const t = Math.min(1, Math.max(0, (raw - base - 0.22) / 0.56));
-      target.current = n > 1 ? base + t * t * t * (t * (t * 6 - 15) + 10) : 0;
-      if (!loop) loop = requestAnimationFrame(follow);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); if (loop) cancelAnimationFrame(loop); };
-  }, [n]);
+  const lw = Math.round(zw * 0.8); // laptop width
+  const geo = useRef({ lw, zw });
+  geo.current = { lw, zw };
 
   useEffect(() => {
     const el = zone.current;
@@ -57,9 +31,68 @@ export function ProjectShowcase() {
     return () => ro.disconnect();
   }, []);
 
-  const lw = Math.round(zw * 0.8); // laptop width
-  const gap = Math.round(zw * 0.1);
-  const active = Math.round(pos);
+  useEffect(() => {
+    let raf = 0, last = 0, pos = 0, shownActive = 0, near = true;
+    const targetOf = () => {
+      const el = wrap.current;
+      if (!el) return 0;
+      const r = el.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      // Each project rests for a while (crisp), then slides to the next one over the middle of the gap.
+      const raw = p * (n - 1);
+      const base = Math.min(n - 2, Math.floor(raw));
+      const t = Math.min(1, Math.max(0, (raw - base - 0.22) / 0.56));
+      return n > 1 ? base + t * t * t * (t * (t * 6 - 15) + 10) : 0;
+    };
+    const paint = (pos: number) => {
+      const { lw, zw } = geo.current;
+      for (let i = 0; i < n; i++) {
+        const d = i - pos, a = Math.abs(d), ac = Math.min(1, a);
+        const le = laptopEls.current[i];
+        if (le) {
+          if (a > 1.4) { le.style.visibility = "hidden"; }
+          else {
+            // Laptops ride a semicircle: they rise from the lower right, pass over the top, and sweep down to the left.
+            const th = Math.max(-1.4, Math.min(1.4, d)) * 0.78;
+            const R = lw * 1.25;
+            le.style.visibility = ac >= 0.77 ? "hidden" : "visible";
+            le.style.opacity = a < 0.002 ? "1" : String(Math.max(0, 1 - ac * 1.3));
+            le.style.transform = a < 0.002 ? "none" : `translate3d(${(R * Math.sin(th)).toFixed(2)}px,${(R * (1 - Math.cos(th))).toFixed(2)}px,0) rotate(${(th * 0.35).toFixed(4)}rad) scale(${(1 - ac * 0.1).toFixed(4)})`;
+          }
+        }
+        const de = descEls.current[i];
+        if (de) {
+          const vis = Math.max(0, 1 - ac * 2);
+          de.style.opacity = vis.toFixed(3);
+          de.style.visibility = vis <= 0 ? "hidden" : "visible";
+          de.style.transform = vis >= 1 ? "none" : `scale(${(d > 0 ? 1 + ac * 0.09 : 1 - ac * 0.06).toFixed(4)})`;
+        }
+      }
+      void zw;
+      const act = Math.round(pos);
+      if (act !== shownActive) { shownActive = act; setActive(act); }
+    };
+    const tick = (now: number) => {
+      const dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      const target = targetOf();
+      const diff = target - pos;
+      // Time-based easing: the same feel at any refresh rate.
+      pos = Math.abs(diff) < 0.0004 ? target : pos + diff * (1 - Math.exp(-dt / 95));
+      paint(pos);
+      if (near || Math.abs(diff) >= 0.0004) raf = requestAnimationFrame(tick);
+      else { raf = 0; last = 0; }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const obs = new IntersectionObserver(([e]) => { near = e.isIntersecting; kick(); }, { rootMargin: "100% 0px 100% 0px" });
+    if (wrap.current) obs.observe(wrap.current);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    kick();
+    return () => { obs.disconnect(); window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); if (raf) cancelAnimationFrame(raf); };
+  }, [n, zw]);
+
   const go = (i: number) => {
     const el = wrap.current;
     if (!el) return;
@@ -75,52 +108,29 @@ export function ProjectShowcase() {
           <div className="grid items-center gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
             {/* Laptops ride along a track from right to left as you scroll */}
             <div ref={zone} className="arc-zone relative w-full overflow-hidden" style={{ height: Math.round(lw * 0.8) }}>
-              {items.map((p, i) => {
-                const d = i - pos;
-                const a = Math.abs(d);
-                if (a > 1.6) return null;
-                const still = a < 0.004;
-                // Laptops ride a semicircle: they rise from the lower right, pass over the top, and sweep down to the left.
-                const th = Math.max(-1.4, Math.min(1.4, d)) * 0.78; // radians
-                const R = lw * 1.25;
-                const x = Math.round(R * Math.sin(th));
-                const y = Math.round(R * (1 - Math.cos(th)));
-                return (
-                  <div
-                    key={p.slug}
-                    className="absolute top-1/2"
-                    style={{
-                      width: lw,
-                      left: Math.round(zw / 2 - lw / 2),
-                      marginTop: -Math.round(lw * 0.36),
-                      opacity: still ? 1 : Math.max(0, 1 - Math.min(1, a) * 1.3),
-                      transform: still ? "none" : `translate3d(${x}px,${y}px,0) rotate(${(th * 0.35).toFixed(3)}rad) scale(${(1 - Math.min(1, a) * 0.1).toFixed(3)})`,
-                    }}
-                  >
-                    <Laptop image={p.image!} tilt={false} priority={i === 0} />
-                  </div>
-                );
-              })}
+              {items.map((p, i) => (
+                <div
+                  key={p.slug}
+                  ref={(el) => { laptopEls.current[i] = el; }}
+                  className="absolute top-1/2 will-change-transform"
+                  style={{ width: lw, left: Math.round(zw / 2 - lw / 2), marginTop: -Math.round(lw * 0.36), visibility: i === 0 ? "visible" : "hidden", opacity: i === 0 ? 1 : 0 }}
+                >
+                  <Laptop image={p.image!} tilt={false} priority />
+                </div>
+              ))}
             </div>
 
             {/* Details for the project on screen */}
             <div className="grid [&>*]:col-start-1 [&>*]:row-start-1">
               {items.map((p, i) => {
                 const on = i === active;
-                const d = i - pos; // > 0: coming up, < 0: leaving
-                const a = Math.min(1, Math.abs(d));
-                const vis = Math.max(0, 1 - a * 2);
                 return (
                   <article
                     key={p.slug}
+                    ref={(el) => { descEls.current[i] = el; }}
                     aria-hidden={!on}
-                    style={{
-                      opacity: vis,
-                      filter: vis < 1 ? `brightness(${(0.35 + vis * 0.65).toFixed(2)})` : undefined,
-                      transform: `scale(${d > 0 ? 1 + a * 0.09 : 1 - a * 0.06})`,
-                      transformOrigin: "left center",
-                      pointerEvents: on ? "auto" : "none",
-                    }}
+                    className="will-change-transform"
+                    style={{ transformOrigin: "left center", pointerEvents: on ? "auto" : "none", opacity: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
                   >
                     <span className="text-xs uppercase tracking-widest text-primary">{p.category}</span>
                     <h3 className="mt-2 font-display text-2xl font-semibold leading-snug sm:text-3xl">{p.title}</h3>

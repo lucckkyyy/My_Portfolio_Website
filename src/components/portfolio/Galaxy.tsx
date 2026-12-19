@@ -6,6 +6,7 @@ type Star = {
   z: number; // depth: nearer stars fly faster and look bigger
   size: number;
   color: string;
+  ci: number;
   twinkle: number; // 0 = steady
   phase: number;
   spark: boolean;
@@ -14,6 +15,9 @@ type Star = {
 const STAR_COLORS = ["255,255,255", "255,255,255", "255,255,255", "186,208,255", "160,190,255", "255,226,186", "255,206,160"];
 // Lives for the whole page load, like the intro itself.
 let sessionIntroSeen = false;
+const LEVELS = 16;
+const FILLS = STAR_COLORS.map((c) => Array.from({ length: LEVELS }, (_, l) => `rgba(${c},${(l / (LEVELS - 1)).toFixed(3)})`));
+const buckets: number[][] = Array.from({ length: STAR_COLORS.length * LEVELS }, () => []);
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
 
@@ -109,7 +113,8 @@ export function Galaxy() {
           p: Math.random(),
           z: rand(0.25, 1),
           size: bright ? rand(1.6, 2.4) : Math.random() < 0.08 ? rand(1.2, 1.8) : rand(0.5, 1.1),
-          color: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+          color: "",
+          ci: (Math.random() * STAR_COLORS.length) | 0,
           twinkle: Math.random() < 0.3 ? rand(0.8, 2.4) : 0,
           phase: Math.random() * 6.28,
           spark: bright,
@@ -139,38 +144,43 @@ export function Galaxy() {
       const t = now / 1000;
       const cx = W / 2, cy = H / 2, R = diag / 2;
       const fly = scrollSmooth * 0.00055; // how far stars have flown toward you
-      const near: { x: number; y: number; d: number }[] = [];
       const ox = (mouse.sx - cx) / cx, oy = (mouse.sy - cy) / cy; // -1..1, smoothed
       for (const s of stars) {
         const p = (((s.p + fly * s.z) % 1) + 1) % 1;
         const rho = Math.sqrt(p) * R * 1.05;
         const x = cx + Math.cos(s.a) * rho - ox * 16 * s.z, y = cy + Math.sin(s.a) * rho - oy * 16 * s.z;
         if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
-        if (mouse.on) {
-          const d = Math.hypot(x - mouse.x, y - mouse.y);
-          if (d < 140 && near.length < 40) near.push({ x, y, d });
-        }
         let al = Math.min(1, p * 14) * Math.min(1, (1 - p) * 6);
         if (s.twinkle) al *= 0.6 + 0.4 * Math.sin(t * s.twinkle * 2 + s.phase);
         const size = s.size * (0.65 + p * 0.9) * (0.6 + s.z * 0.5);
-        ctx.fillStyle = `rgba(${s.color},${Math.max(0, al * (0.35 + s.z * 0.65)).toFixed(3)})`;
-        if (size < 1.15) {
-          ctx.fillRect(x, y, size, size);
-        } else {
-          ctx.beginPath();
-          ctx.arc(x, y, size / 2, 0, 6.2832);
-          ctx.fill();
+        const lvl = Math.round(Math.max(0, Math.min(1, al * (0.35 + s.z * 0.65))) * (LEVELS - 1));
+        if (lvl <= 0 && !s.spark) continue;
+        if (size < 1.15 && !s.spark) {
+          // Small stars are drawn in batches: one colour change per group instead of one per star.
+          buckets[s.ci * LEVELS + lvl].push(x, y, size);
+          continue;
         }
+        ctx.fillStyle = FILLS[s.ci][lvl];
+        ctx.beginPath();
+        ctx.arc(x, y, size / 2, 0, 6.2832);
+        ctx.fill();
         if (s.spark && al > 0.2) {
           const pulse = 0.55 + 0.45 * Math.sin(t * 1.6 + s.phase);
           const len = (6 + size * 5) * pulse;
-          ctx.strokeStyle = `rgba(${s.color},${(al * 0.55 * pulse).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${STAR_COLORS[s.ci]},${(al * 0.55 * pulse).toFixed(3)})`;
           ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.moveTo(x - len, y); ctx.lineTo(x + len, y);
           ctx.moveTo(x, y - len); ctx.lineTo(x, y + len);
           ctx.stroke();
         }
+      }
+      for (let k = 0; k < buckets.length; k++) {
+        const bk = buckets[k];
+        if (!bk.length) continue;
+        ctx.fillStyle = FILLS[(k / LEVELS) | 0][k % LEVELS];
+        for (let j = 0; j < bk.length; j += 3) ctx.fillRect(bk[j], bk[j + 1], bk[j + 2], bk[j + 2]);
+        bk.length = 0;
       }
       if (shoot) {
         const k = shoot.life / shoot.max;
@@ -190,6 +200,8 @@ export function Galaxy() {
 
     let last = performance.now();
     const loop = (now: number) => {
+      // The background does not need more than ~70 frames a second; this leaves the CPU free for the page on top.
+      if (now - last < 12) { raf = requestAnimationFrame(loop); return; }
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       scrollSmooth += (scrollTarget - scrollSmooth) * Math.min(1, dt * 7);
