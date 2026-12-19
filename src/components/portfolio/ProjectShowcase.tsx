@@ -142,9 +142,6 @@ export function ProjectShowcase() {
                       <Link to="/projects/$slug" params={{ slug: p.slug }} tabIndex={on ? 0 : -1} className="btn-fill rounded-full px-5 py-2 text-sm font-medium">
                         Read case study →
                       </Link>
-                      <a href={p.url} target="_blank" rel="noreferrer" tabIndex={on ? 0 : -1} className="link-underline text-sm font-medium text-primary">
-                        View code ↗
-                      </a>
                     </div>
                   </article>
                 );
@@ -153,7 +150,6 @@ export function ProjectShowcase() {
           </div>
 
           <div className="mt-6 flex items-center justify-center gap-3">
-            <span className="font-display text-xs tabular-nums text-muted-foreground">0{active + 1} / 0{n}</span>
             {items.map((p, i) => (
               <button key={p.slug} onClick={() => go(i)} aria-label={`Show ${p.title}`} className={`h-1.5 rounded-full transition-all ${i === active ? "w-7 bg-primary" : "w-1.5 bg-border"}`} />
             ))}
