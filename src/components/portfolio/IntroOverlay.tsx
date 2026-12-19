@@ -19,10 +19,10 @@ export function IntroOverlay() {
       return;
     }
     const timers: ReturnType<typeof setTimeout>[] = [];
-    for (let i = 1; i <= TEXT.length; i++) timers.push(setTimeout(() => setN(i), 300 + i * 120));
-    timers.push(setTimeout(() => setPhase("fading"), 2800));
-    timers.push(setTimeout(() => window.dispatchEvent(new Event("intro:fading")), 2800));
-    timers.push(setTimeout(() => setPhase("done"), 3600));
+    for (let i = 1; i <= TEXT.length; i++) timers.push(setTimeout(() => setN(i), (i - 1) * 120));
+    timers.push(setTimeout(() => setPhase("fading"), 2130));
+    timers.push(setTimeout(() => window.dispatchEvent(new Event("intro:fading")), 2130));
+    timers.push(setTimeout(() => setPhase("done"), 2930));
     return () => timers.forEach(clearTimeout);
   }, []);
 
