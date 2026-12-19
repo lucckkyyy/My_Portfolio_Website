@@ -6,7 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Reveal, Rich, SectionTitle, Tags } from "@/components/portfolio/Reveal";
 import { IntroOverlay } from "@/components/portfolio/IntroOverlay";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { contactIcons } from "@/data/contactIcons";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { PortfolioMenu } from "@/components/portfolio/PortfolioMenu";
 import { awards, certifications, contact, education, experience, heroCommand, heroGreeting, projects, skillGroups } from "@/data/portfolio";
@@ -345,14 +345,12 @@ function Bullets({ items, small }: { items: string[]; small?: boolean }) {
   );
 }
 
-const CONTACT_ICONS = { Email: Mail, Phone, LinkedIn: Linkedin, GitHub: Github } as const;
-
-function ContactRow({ label, href, value }: { label: keyof typeof CONTACT_ICONS; href: string; value: string }) {
-  const Icon = CONTACT_ICONS[label];
+function ContactRow({ label, href, value }: { label: string; href: string; value: string }) {
+  const ic = contactIcons[label];
   const external = href.startsWith("http");
   return (
     <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
-      <dt className="flex items-center gap-2 text-primary"><Icon size={16} strokeWidth={1.8} aria-hidden="true" />{label}</dt>
+      <dt className="flex items-center gap-2 text-primary">{ic && <svg viewBox={ic.vb} width={18} height={18} aria-hidden="true" focusable="false" className="shrink-0" dangerouslySetInnerHTML={{ __html: ic.body }} />}{label}</dt>
       <dd className="min-w-0 truncate">
         <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className="link-underline hover:text-primary">
           {value} ↗
