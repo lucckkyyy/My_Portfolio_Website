@@ -170,7 +170,6 @@ export function TechGlobe() {
         aria-label={`A rotating globe of tools I use at work: ${TOOLS.join(", ")}`}
         className="aspect-square w-full max-w-[380px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       />
-      <p className="mt-1 text-center text-xs uppercase tracking-widest text-muted-foreground">Tools I work with · drag to spin</p>
     </div>
   );
 }

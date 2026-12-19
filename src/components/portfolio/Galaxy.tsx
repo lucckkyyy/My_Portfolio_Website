@@ -172,18 +172,6 @@ export function Galaxy() {
           ctx.stroke();
         }
       }
-      if (mouse.on && near.length) {
-        // constellation: lines from the cursor to the closest stars
-        near.sort((a, b) => a.d - b.d);
-        ctx.lineWidth = 0.7;
-        for (const n of near.slice(0, 10)) {
-          const a = (1 - n.d / 140) * 0.55;
-          ctx.strokeStyle = `rgba(190,210,255,${a.toFixed(3)})`;
-          ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
-          ctx.fillStyle = `rgba(255,255,255,${(a + 0.2).toFixed(3)})`;
-          ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, 6.2832); ctx.fill();
-        }
-      }
       if (shoot) {
         const k = shoot.life / shoot.max;
         const hx = shoot.x, hy = shoot.y;

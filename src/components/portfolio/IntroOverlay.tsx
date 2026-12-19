@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 
 const TEXT = "Hello World";
+const STEPS: number[] = [];
+for (let i = 1; i <= TEXT.length; i++) {
+  if (TEXT[i - 1] === " ") continue;
+  STEPS.push(i);
+}
 
 // Lives for the whole page load: going to a project or job and coming back must not replay the intro.
 let introPlayed = false;
@@ -19,10 +24,12 @@ export function IntroOverlay() {
       return;
     }
     const timers: ReturnType<typeof setTimeout>[] = [];
-    for (let i = 1; i <= TEXT.length; i++) timers.push(setTimeout(() => setN(i), (i - 1) * 120));
-    timers.push(setTimeout(() => setPhase("fading"), 2130));
-    timers.push(setTimeout(() => window.dispatchEvent(new Event("intro:fading")), 2130));
-    timers.push(setTimeout(() => setPhase("done"), 2930));
+    // A space is invisible, so typing it as its own step looks like a long pause. Reveal it together with the next letter.
+    STEPS.forEach((len, k) => timers.push(setTimeout(() => setN(len), k * 120)));
+    const end = (STEPS.length - 1) * 120 + 930;
+    timers.push(setTimeout(() => setPhase("fading"), end));
+    timers.push(setTimeout(() => window.dispatchEvent(new Event("intro:fading")), end));
+    timers.push(setTimeout(() => setPhase("done"), end + 800));
     return () => timers.forEach(clearTimeout);
   }, []);
 
