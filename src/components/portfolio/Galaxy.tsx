@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Star = {
   a: number; // angle from the centre of the screen
@@ -12,12 +12,29 @@ type Star = {
 };
 
 const STAR_COLORS = ["255,255,255", "255,255,255", "255,255,255", "186,208,255", "160,190,255", "255,226,186", "255,206,160"];
+// Lives for the whole page load, like the intro itself.
+let sessionIntroSeen = false;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
 
 /** Full-screen galaxy: Milky Way band, twinkling stars, stars that fly toward you on scroll, shooting stars. */
 export function Galaxy() {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Hidden until the "Hello World" intro is finished (so stars never flash behind it), then fades in.
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const onHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!onHome || reduced || sessionIntroSeen) {
+      const id = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const show = () => { sessionIntroSeen = true; setShown(true); };
+    window.addEventListener("intro:fading", show, { once: true });
+    const safety = setTimeout(show, 4500);
+    return () => { window.removeEventListener("intro:fading", show); clearTimeout(safety); };
+  }, []);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -33,6 +50,7 @@ export function Galaxy() {
     let scrollTarget = window.scrollY;
     let scrollSmooth = window.scrollY;
     let shoot: { x: number; y: number; vx: number; vy: number; life: number; max: number } | null = null;
+    let mouse = { x: -9999, y: -9999, sx: 0, sy: 0, on: false };
     let nextShoot = performance.now() + rand(3000, 6000);
 
     const buildBand = () => {
@@ -121,11 +139,17 @@ export function Galaxy() {
       const t = now / 1000;
       const cx = W / 2, cy = H / 2, R = diag / 2;
       const fly = scrollSmooth * 0.00055; // how far stars have flown toward you
+      const near: { x: number; y: number; d: number }[] = [];
+      const ox = (mouse.sx - cx) / cx, oy = (mouse.sy - cy) / cy; // -1..1, smoothed
       for (const s of stars) {
         const p = (((s.p + fly * s.z) % 1) + 1) % 1;
         const rho = Math.sqrt(p) * R * 1.05;
-        const x = cx + Math.cos(s.a) * rho, y = cy + Math.sin(s.a) * rho;
+        const x = cx + Math.cos(s.a) * rho - ox * 16 * s.z, y = cy + Math.sin(s.a) * rho - oy * 16 * s.z;
         if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+        if (mouse.on) {
+          const d = Math.hypot(x - mouse.x, y - mouse.y);
+          if (d < 140 && near.length < 40) near.push({ x, y, d });
+        }
         let al = Math.min(1, p * 14) * Math.min(1, (1 - p) * 6);
         if (s.twinkle) al *= 0.6 + 0.4 * Math.sin(t * s.twinkle * 2 + s.phase);
         const size = s.size * (0.65 + p * 0.9) * (0.6 + s.z * 0.5);
@@ -146,6 +170,18 @@ export function Galaxy() {
           ctx.moveTo(x - len, y); ctx.lineTo(x + len, y);
           ctx.moveTo(x, y - len); ctx.lineTo(x, y + len);
           ctx.stroke();
+        }
+      }
+      if (mouse.on && near.length) {
+        // constellation: lines from the cursor to the closest stars
+        near.sort((a, b) => a.d - b.d);
+        ctx.lineWidth = 0.7;
+        for (const n of near.slice(0, 10)) {
+          const a = (1 - n.d / 140) * 0.55;
+          ctx.strokeStyle = `rgba(190,210,255,${a.toFixed(3)})`;
+          ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+          ctx.fillStyle = `rgba(255,255,255,${(a + 0.2).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, 6.2832); ctx.fill();
         }
       }
       if (shoot) {
@@ -169,6 +205,8 @@ export function Galaxy() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       scrollSmooth += (scrollTarget - scrollSmooth) * Math.min(1, dt * 7);
+      mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 4);
+      mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 4);
       if (shoot) {
         shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life += dt;
         if (shoot.life >= shoot.max) shoot = null;
@@ -190,6 +228,11 @@ export function Galaxy() {
       raf = requestAnimationFrame(loop);
     };
 
+    const onMouse = (e: PointerEvent) => {
+      if (!mouse.on) { mouse.sx = e.clientX; mouse.sy = e.clientY; }
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+    };
+    const onLeave = () => { mouse.on = false; };
     const onScroll = () => { scrollTarget = window.scrollY; };
     const onVisibility = () => {
       cancelAnimationFrame(raf);
@@ -200,6 +243,10 @@ export function Galaxy() {
     window.addEventListener("resize", resize);
     if (!reduced) {
       window.addEventListener("scroll", onScroll, { passive: true });
+      if (window.matchMedia("(pointer: fine)").matches) {
+        window.addEventListener("pointermove", onMouse, { passive: true });
+        document.addEventListener("pointerleave", onLeave);
+      }
       document.addEventListener("visibilitychange", onVisibility);
       raf = requestAnimationFrame(loop);
     }
@@ -207,9 +254,11 @@ export function Galaxy() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMouse);
+      document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />;
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`} />;
 }
