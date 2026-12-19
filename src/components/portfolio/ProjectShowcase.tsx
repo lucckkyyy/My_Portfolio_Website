@@ -7,6 +7,8 @@ import { projects } from "@/data/portfolio";
 /** Scrolling slides from one laptop to the next. The details of the project on screen sit beside its laptop. */
 export function ProjectShowcase() {
   const wrap = useRef<HTMLElement>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  const [zw, setZw] = useState(640);
   const [pos, setPos] = useState(0); // 0 .. items.length - 1
   const items = projects.filter((p) => p.image);
   const n = items.length;
@@ -33,6 +35,17 @@ export function ProjectShowcase() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, [n]);
 
+  useEffect(() => {
+    const el = zone.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setZw(el.clientWidth));
+    setZw(el.clientWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const lw = Math.round(zw * 0.8); // laptop width
+  const gap = Math.round(zw * 0.1);
   const active = Math.round(pos);
   const go = (i: number) => {
     const el = wrap.current;
@@ -46,52 +59,56 @@ export function ProjectShowcase() {
       <div className="sticky top-0 flex h-svh flex-col justify-center pt-16">
         <div className="mx-auto w-full max-w-6xl px-6">
           <SectionTitle index="02" title="Featured projects" />
-          <div className="grid items-center gap-4 lg:grid-cols-[1.12fr_1fr] lg:gap-12">
-            {/* Laptops: each one slides in from the right as you scroll */}
-            <div className="relative mx-auto w-full max-w-[640px]" style={{ aspectRatio: "16 / 11.4" }}>
-              {items.map((p, i) => {
-                const d = i - pos;
-                const a = Math.min(1, Math.abs(d));
-                const still = Math.abs(d) < 0.004;
-                return (
-                  <div
-                    key={p.slug}
-                    className="absolute inset-0 flex items-center"
-                    style={{
-                      opacity: Math.max(0, 1 - a * 1.8),
-                      visibility: a >= 0.56 ? "hidden" : "visible",
-                      transform: still ? "none" : `translateX(${(d * 38).toFixed(2)}%) rotateY(${(-d * 30).toFixed(2)}deg) scale(${(1 - a * 0.1).toFixed(3)})`,
-                    }}
-                  >
-                    <div className="w-full">
+          <div className="grid items-center gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+            {/* Laptops ride along a track from right to left as you scroll */}
+            <div ref={zone} className="marquee-mask relative w-full overflow-hidden" style={{ height: Math.round(lw * 0.72) }}>
+              <div className="absolute left-0 top-0 flex h-full items-center" style={{ gap, transform: `translate3d(${Math.round(zw / 2 - lw / 2 - pos * (lw + gap))}px,0,0)` }}>
+                {items.map((p, i) => {
+                  const d = Math.max(-1, Math.min(1, i - pos));
+                  const a = Math.abs(d);
+                  const still = a < 0.004;
+                  return (
+                    <div
+                      key={p.slug}
+                      className="shrink-0"
+                      style={{
+                        width: lw,
+                        opacity: still ? 1 : 1 - a * 0.55,
+                        transform: still ? "none" : `scale(${(1 - a * 0.1).toFixed(3)}) rotateY(${(-d * 18).toFixed(2)}deg)`,
+                      }}
+                    >
                       <Laptop image={p.image!} tilt={false} priority={i === 0} />
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
             {/* Details for the project on screen */}
             <div className="grid [&>*]:col-start-1 [&>*]:row-start-1">
               {items.map((p, i) => {
                 const on = i === active;
+                const d = i - pos; // > 0: coming up, < 0: leaving
+                const a = Math.min(1, Math.abs(d));
+                const vis = Math.max(0, 1 - a * 2);
                 return (
                   <article
                     key={p.slug}
                     aria-hidden={!on}
-                    className="transition-all duration-500"
-                    style={{ opacity: on ? 1 : 0, transform: `translateY(${on ? 0 : 18}px)`, pointerEvents: on ? "auto" : "none" }}
+                    style={{
+                      opacity: vis,
+                      filter: vis < 1 ? `brightness(${(0.35 + vis * 0.65).toFixed(2)})` : undefined,
+                      transform: `scale(${d > 0 ? 1 + a * 0.09 : 1 - a * 0.06})`,
+                      transformOrigin: "left center",
+                      pointerEvents: on ? "auto" : "none",
+                    }}
                   >
                     <span className="text-xs uppercase tracking-widest text-primary">{p.category}</span>
                     <h3 className="mt-2 font-display text-2xl font-semibold leading-snug sm:text-3xl">{p.title}</h3>
                     <p className="mt-2 text-cream">{p.hook}</p>
                     <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
-                      {p.points.map((t, k) => (
-                        <li
-                          key={t}
-                          className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 transition-all duration-500"
-                          style={{ opacity: on ? 1 : 0, transform: `translateY(${on ? 0 : 10}px)`, transitionDelay: on ? `${120 + k * 90}ms` : "0ms" }}
-                        >
+                      {p.points.map((t) => (
+                        <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
                           <span className="text-primary">▹</span>
                           <span><Rich text={t} /></span>
                         </li>
