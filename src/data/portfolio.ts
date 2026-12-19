@@ -151,8 +151,8 @@ export const projects: Project[] = [
     image: {
       src: "/images/plc-hmi.webp",
       alt: "Operator screen for the three-pump batching station showing the tank level, three pumps with one running as lead, alarms, and the ladder logic rung that runs the lead pump",
-      width: 2400,
-      height: 1500,
+      width: 2000,
+      height: 1250,
     },
     story: "I designed this pump station model to reduce downtime in industrial settings, where a single pump failure can halt an entire process. I automated a three-pump tank batching process in Rockwell RSLogix, with fail detection, lead/lag rotation, and latched alarms that switched to a standby pump in 100% of failure tests, and passed 5/5 test scenarios. I then ported the ladder logic to Siemens TIA Portal and verified it in S7-PLCSIM, where 3/3 core functions behaved identically, showing the design can carry over between platforms and be applied in industry.",
   },

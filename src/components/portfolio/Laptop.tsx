@@ -1,8 +1,9 @@
 import { useRef } from "react";
+import type { ReactNode } from "react";
 import type { DetailImg } from "@/data/portfolio";
 
 /** A laptop with the picture on its screen. It tilts a little toward the cursor on devices with a mouse. */
-export function Laptop({ image, tilt = true, priority = false }: { image: DetailImg; tilt?: boolean; priority?: boolean }) {
+export function Laptop({ image, tilt = true, priority = false, screen }: { image: DetailImg; tilt?: boolean; priority?: boolean; screen?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const move = (e: React.PointerEvent) => {
     if (!tilt || e.pointerType !== "mouse" || !ref.current) return;
@@ -18,7 +19,7 @@ export function Laptop({ image, tilt = true, priority = false }: { image: Detail
       <div ref={ref} className="laptop">
         <div className="laptop-lid">
           <div className="laptop-screen" style={{ background: light ? "#fff" : "#000" }}>
-            <img
+            {screen ?? <img
               src={image.src}
               alt={image.alt}
               width={image.width}
@@ -27,10 +28,11 @@ export function Laptop({ image, tilt = true, priority = false }: { image: Detail
               fetchPriority={priority ? "high" : "auto"}
               draggable={false}
               className={`h-full w-full ${light ? "object-contain" : "object-cover object-top"}`}
-            />
+            />}
             <span className="laptop-glare" />
           </div>
           <span className="laptop-cam" />
+          <div className="laptop-chin">MacBook Pro</div>
         </div>
         <div className="laptop-base"><span className="laptop-notch" /></div>
       </div>

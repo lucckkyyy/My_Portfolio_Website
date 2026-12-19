@@ -233,3 +233,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
 .arc-zone { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 82%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 82%, transparent); mask-composite: intersect; }
+
+/* MacBook Pro look */
+.laptop-lid { padding: 2% 2% 0 !important; border-radius: 3.2% 3.2% 0.6% 0.6% / 4.6% 4.6% 1% 1% !important; background: #050506 !important; box-shadow: inset 0 0 0 1.5px #3b3b41, 0 0 0 1px #8d8f96, 0 30px 80px -20px rgba(0,0,0,.8) !important; }
+.laptop-chin { height: clamp(14px, 3.6vw, 30px); display: grid; place-items: center; font: 500 clamp(6px, 1vw, 10px)/1 Inter, system-ui, sans-serif; letter-spacing: .04em; color: #8e9096; }
+.laptop-base { height: clamp(10px, 2.1vw, 18px) !important; margin: 0 -4.2% !important; border-radius: 0 0 22px 22px / 0 0 100% 100% !important; background: linear-gradient(#e3e4e8 0%, #b5b7bd 55%, #8a8c93 100%) !important; }
+.laptop-notch { width: 14% !important; height: 48% !important; background: linear-gradient(#9d9fa6, #c7c8cd) !important; }
