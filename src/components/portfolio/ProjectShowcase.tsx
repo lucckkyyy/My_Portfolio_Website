@@ -14,6 +14,7 @@ export function ProjectShowcase() {
   const zone = useRef<HTMLDivElement>(null);
   const laptopEls = useRef<(HTMLDivElement | null)[]>([]);
   const descEls = useRef<(HTMLElement | null)[]>([]);
+  const bar = useRef<HTMLDivElement>(null);
   const [zw, setZw] = useState(640);
   const [active, setActive] = useState(0);
   const items = projects.filter((p) => p.image);
@@ -32,7 +33,8 @@ export function ProjectShowcase() {
   }, []);
 
   useEffect(() => {
-    let raf = 0, last = 0, pos = 0, shownActive = 0, near = true;
+    let raf = 0, last = 0, pos = 0, cont = 0, shownActive = 0, near = true;
+    let rawTarget = 0;
     const targetOf = () => {
       const el = wrap.current;
       if (!el) return 0;
@@ -41,11 +43,12 @@ export function ProjectShowcase() {
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       // Each project rests for a while (crisp), then slides to the next one over the middle of the gap.
       const raw = p * (n - 1);
+      rawTarget = raw;
       const base = Math.min(n - 2, Math.floor(raw));
-      const t = Math.min(1, Math.max(0, (raw - base - 0.22) / 0.56));
+      const t = Math.min(1, Math.max(0, (raw - base - 0.12) / 0.76));
       return n > 1 ? base + t * t * t * (t * (t * 6 - 15) + 10) : 0;
     };
-    const paint = (pos: number) => {
+    const paint = (pos: number, cont: number) => {
       const { lw, zw } = geo.current;
       for (let i = 0; i < n; i++) {
         const d = i - pos, a = Math.abs(d), ac = Math.min(1, a);
@@ -58,7 +61,9 @@ export function ProjectShowcase() {
             const R = lw * 1.25;
             le.style.visibility = ac >= 0.77 ? "hidden" : "visible";
             le.style.opacity = a < 0.002 ? "1" : String(Math.max(0, 1 - ac * 1.3));
-            le.style.transform = a < 0.002 ? "none" : `translate3d(${(R * Math.sin(th)).toFixed(2)}px,${(R * (1 - Math.cos(th))).toFixed(2)}px,0) rotate(${(th * 0.35).toFixed(4)}rad) scale(${(1 - ac * 0.1).toFixed(4)})`;
+            // While resting, the laptop keeps drifting with every bit of scroll, so the page never feels frozen.
+            const dy = Math.round((cont - i) * -34);
+            le.style.transform = a < 0.002 ? (dy ? `translate3d(0,${dy}px,0)` : "none") : `translate3d(${(R * Math.sin(th)).toFixed(2)}px,${(R * (1 - Math.cos(th))).toFixed(2)}px,0) rotate(${(th * 0.35).toFixed(4)}rad) scale(${(1 - ac * 0.1).toFixed(4)})`;
           }
         }
         const de = descEls.current[i];
@@ -66,10 +71,12 @@ export function ProjectShowcase() {
           const vis = Math.max(0, 1 - ac * 2);
           de.style.opacity = vis.toFixed(3);
           de.style.visibility = vis <= 0 ? "hidden" : "visible";
-          de.style.transform = vis >= 1 ? "none" : `scale(${(d > 0 ? 1 + ac * 0.09 : 1 - ac * 0.06).toFixed(4)})`;
+          const dyd = Math.round((cont - i) * -22);
+          de.style.transform = vis >= 1 ? (dyd ? `translate3d(0,${dyd}px,0)` : "none") : `translate3d(0,${dyd}px,0) scale(${(d > 0 ? 1 + ac * 0.09 : 1 - ac * 0.06).toFixed(4)})`;
         }
       }
       void zw;
+      if (bar.current) bar.current.style.transform = `scaleX(${n > 1 ? Math.min(1, Math.max(0, cont / (n - 1))).toFixed(4) : 1})`;
       const act = Math.round(pos);
       if (act !== shownActive) { shownActive = act; setActive(act); }
     };
@@ -80,8 +87,10 @@ export function ProjectShowcase() {
       const diff = target - pos;
       // Time-based easing: the same feel at any refresh rate.
       pos = Math.abs(diff) < 0.0004 ? target : pos + diff * (1 - Math.exp(-dt / 95));
-      paint(pos);
-      if (near || Math.abs(diff) >= 0.0004) raf = requestAnimationFrame(tick);
+      const cd = rawTarget - cont;
+      cont = Math.abs(cd) < 0.0004 ? rawTarget : cont + cd * (1 - Math.exp(-dt / 70));
+      paint(pos, cont);
+      if (near || Math.abs(diff) >= 0.0004 || Math.abs(cd) >= 0.0004) raf = requestAnimationFrame(tick);
       else { raf = 0; last = 0; }
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -101,7 +110,7 @@ export function ProjectShowcase() {
   };
 
   return (
-    <section ref={wrap} id="projects" style={{ height: `${n * 100 + 60}vh` }} className="relative">
+    <section ref={wrap} id="projects" style={{ height: `${n * 85 + 40}vh` }} className="relative">
       <div className="sticky top-0 flex h-svh flex-col justify-center pt-16">
         <div className="mx-auto w-full max-w-6xl px-6">
           <SectionTitle index="02" title="Featured projects" />
@@ -159,7 +168,10 @@ export function ProjectShowcase() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-center gap-3">
+          <div className="mx-auto mt-5 h-px w-44 overflow-hidden rounded-full bg-border/60">
+            <div ref={bar} className="h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
+          </div>
+          <div className="mt-4 flex items-center justify-center gap-3">
             {items.map((p, i) => (
               <button key={p.slug} onClick={() => go(i)} aria-label={`Show ${p.title}`} className={`h-1.5 rounded-full transition-all ${i === active ? "w-7 bg-primary" : "w-1.5 bg-border"}`} />
             ))}
