@@ -37,7 +37,7 @@ function JobPage() {
   return (
     <DetailShell>
       {/* First screen: title and image. The details fade in as you scroll down. */}
-      <div className={job.image ? "flex min-h-[calc(100svh-9rem)] flex-col" : ""}>
+      <div>
         <span className="text-sm text-cream">{job.date}</span>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{job.title}</h1>
         {job.org && (

@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
-import { DetailImage, Story } from "@/components/portfolio/DetailImage";
+import { Story } from "@/components/portfolio/DetailImage";
+import { Laptop } from "@/components/portfolio/Laptop";
 import { Reveal, Rich, Tags } from "@/components/portfolio/Reveal";
 import { findProject, projects } from "@/data/portfolio";
 
@@ -38,14 +39,14 @@ function ProjectPage() {
   return (
     <DetailShell>
       {/* First screen: title and image. The details fade in as you scroll down. */}
-      <div className={p.image ? "flex min-h-[calc(100svh-9rem)] flex-col" : ""}>
+      <div>
         <span className="text-xs uppercase tracking-widest text-primary">{p.category}</span>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
         <p className="mt-4 text-xl text-cream">{p.hook}</p>
-        {p.image && <DetailImage image={p.image} />}
+        {p.image && <div className="mx-auto mt-10 max-w-4xl"><Laptop image={p.image} priority /></div>}
       </div>
 
-      <Reveal className="mt-12">
+      <Reveal className="mt-14">
         <Tags items={p.tags} />
         {p.story ? <div className="mt-8"><Story title="Project Overview" text={p.story} /></div> : (
           <section className="mt-8 rounded-xl border border-border bg-card p-8">

@@ -1,3 +1,4 @@
+import { ProjectShowcase } from "@/components/portfolio/ProjectShowcase";
 import { TechGlobe } from "@/components/portfolio/TechGlobe";
 import { LocationPin } from "@/components/portfolio/LocationPin";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -176,8 +177,9 @@ function Index() {
           </div>
         </Reveal>
 
-        <Reveal id="projects" className="py-16">
-          <SectionTitle index="02" title="Featured projects" />
+        <ProjectShowcase />
+
+        <Reveal id="project-cards" className="pb-16 pt-4">
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((p) => (
               <Link

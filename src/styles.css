@@ -212,3 +212,14 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   }
   [class*="rounded-xl"][class*="border-border"]:not(figure):hover::before { opacity: 1; }
 }
+
+/* Laptop mockup */
+.laptop-scene { perspective: 1600px; width: 100%; }
+.laptop { transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+.laptop-lid { position: relative; border-radius: 2.4% 2.4% 0.8% 0.8% / 3.6% 3.6% 1.2% 1.2%; background: linear-gradient(160deg,#2b2b30,#0c0c0e 40%); padding: 2.2% 2.2% 2.6%; box-shadow: inset 0 0 0 1.5px #3a3a40, 0 30px 80px -20px rgba(0,0,0,.8); }
+.laptop-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; }
+.laptop-glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 32%); }
+.laptop-cam { position: absolute; top: 1.1%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #1c1c22; box-shadow: inset 0 0 0 1px #34343b; }
+.laptop-base { position: relative; height: clamp(9px, 1.9vw, 16px); margin: 0 -4.5%; border-radius: 0 0 14px 14px / 0 0 100% 100%; background: linear-gradient(#d8d8dd, #9a9aa2 60%, #6d6d74); box-shadow: 0 1px 0 #fff3 inset; }
+.laptop-notch { position: absolute; left: 50%; top: 0; width: 16%; height: 55%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: linear-gradient(#8b8b92, #b5b5bb); }
+.laptop-shadow { height: 26px; margin: 10px 8% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); filter: blur(6px); }
