@@ -196,3 +196,19 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .link-underline::after, .btn-fill, .btn-fill::before { transition: none; }
 }
+
+/* Hover spotlight on cards (position set from Interactive.tsx) */
+@media (pointer: fine) {
+  [class*="rounded-xl"][class*="border-border"]:not(figure) { position: relative; }
+  [class*="rounded-xl"][class*="border-border"]:not(figure)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), oklch(0.78 0.08 75 / 13%), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  [class*="rounded-xl"][class*="border-border"]:not(figure):hover::before { opacity: 1; }
+}

@@ -1,3 +1,4 @@
+import { Interactive } from "@/components/portfolio/Interactive";
 import { Galaxy } from "@/components/portfolio/Galaxy";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -132,6 +133,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Galaxy />
+      <Interactive />
       <Outlet />
     </QueryClientProvider>
   );
