@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { DetailShell, NotFoundBlock } from "@/components/portfolio/DetailShell";
 import { Story } from "@/components/portfolio/DetailImage";
-import { useState } from "react";
 import { Laptop } from "@/components/portfolio/Laptop";
 import { DemoScreen, hasDemo } from "@/components/portfolio/demos";
 import { Reveal, Rich, Tags } from "@/components/portfolio/Reveal";
@@ -36,7 +35,6 @@ export const Route = createFileRoute("/projects/$slug")({
 
 function ProjectPage() {
   const { project: p } = Route.useLoaderData();
-  const [run, setRun] = useState(0);
   const i = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(i + 1) % projects.length]!;
   return (
@@ -48,11 +46,9 @@ function ProjectPage() {
         <p className="mt-4 text-xl text-cream">{p.hook}</p>
         {p.image && (
           <div className="mx-auto mt-10 max-w-4xl">
-            <Laptop image={p.image} priority screen={hasDemo(p.slug) ? <DemoScreen slug={p.slug} restartKey={run} /> : undefined} />
+            <Laptop image={p.image} priority screen={hasDemo(p.slug) ? <DemoScreen slug={p.slug} restartKey={0} /> : undefined} />
             {hasDemo(p.slug) && (
-              <div className="mt-2 text-center">
-                <button onClick={() => setRun((n) => n + 1)} className="link-underline text-sm font-medium text-primary">↻ Replay demo</button>
-              </div>
+              <p className="mt-3 text-center text-xs text-muted-foreground">Disclaimer: this animation is a simulation that illustrates the project, not a recording of the live system.</p>
             )}
           </div>
         )}
