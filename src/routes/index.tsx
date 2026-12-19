@@ -266,7 +266,6 @@ function Index() {
         <Reveal id="contact" className="py-16 pb-24">
           <SectionTitle index="06" title="Get in touch" />
           <div className="grid gap-12 md:grid-cols-2">
-            <ContactForm />
             <div>
               <a
                 href={contact.linkedin}
@@ -298,6 +297,7 @@ function Index() {
                 <ContactRow label="GitHub" href={contact.github} value="github.com/lucckkyyy" />
               </dl>
             </div>
+            <ContactForm />
           </div>
         </Reveal>
       </main>
